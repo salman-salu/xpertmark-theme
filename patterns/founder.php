@@ -1,0 +1,61 @@
+<?php
+/**
+ * Title: Founder
+ * Slug: xpertmark/founder
+ * Categories: xpertmark
+ * Description: Who runs your account.
+ */
+?>
+<!-- wp:group {"tagName":"section","className":"xm-section xm-section--flush-top","layout":{"type":"constrained"}} -->
+<section class="wp-block-group xm-section xm-section--flush-top"><!-- wp:group {"className":"xm-wrap"} -->
+<div class="wp-block-group xm-wrap"><!-- wp:group {"className":"xm-founder"} -->
+<div class="wp-block-group xm-founder"><!-- wp:columns {"verticalAlignment":"center","className":"xm-founder__cols"} -->
+<div class="wp-block-columns are-vertically-aligned-center xm-founder__cols"><!-- wp:column {"width":"30%"} -->
+<div class="wp-block-column" style="flex-basis:30%"><!-- wp:paragraph {"className":"xm-avatar"} -->
+<p class="xm-avatar">SS</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-founder__name"} -->
+<p class="xm-founder__name">Salman Saleem</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-founder__role"} -->
+<p class="xm-founder__role">Founder, XpertMark</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"70%"} -->
+<div class="wp-block-column" style="flex-basis:70%"><!-- wp:paragraph {"className":"xm-eyebrow"} -->
+<p class="xm-eyebrow">Who runs your account</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">You work with the person who has done this for 8+ years, not a junior account manager.</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"xm-muted"} -->
+<p class="xm-muted">Before XpertMark, Salman led paid media and growth at GroupM, Rapyd Cloud, Cloudways and Famous Wolf for brands across the UK, US, Australia, the Middle East and South Asia. His campaigns won two national awards for clients, Best Instagram Campaign and Best Digital Startup, and one of his GroupM case studies ranked 2nd globally.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"xm-tags","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group xm-tags"><!-- wp:paragraph {"className":"xm-tag"} -->
+<p class="xm-tag">Google Ads certified: Search, YouTube &amp; e-commerce</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-tag"} -->
+<p class="xm-tag">Ex-GroupM Senior Performance Manager</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-tag"} -->
+<p class="xm-tag">MBA, Marketing</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-tag"} -->
+<p class="xm-tag">Based in London, UK</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
