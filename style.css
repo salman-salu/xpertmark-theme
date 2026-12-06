@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.0
+Version: 1.0.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -103,7 +103,7 @@ main.xm-main > * { margin-block-start: 0; }
 .xm-dash__kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .xm-dash__kpi { background: var(--wp--preset--color--ink-soft); border-radius: 14px; padding: 16px; }
 .xm-dash__kpi span { display: block; font-size: 12px; color: var(--wp--preset--color--muted-dark); }
-.xm-dash__kpi strong { display: block; font-family: var(--wp--preset--font-family--space-grotesk); font-size: 28px; font-weight: 600; margin-top: 4px; }
+.xm-dash__kpi strong { display: block; font-family: var(--wp--preset--font-family--space-grotesk); font-size: clamp(18px, 2.2vw, 28px); font-weight: 600; margin-top: 4px; white-space: nowrap; }
 .xm-dash__kpi strong.is-accent { color: var(--wp--preset--color--accent); }
 .xm-dash__label { font-size: 12px; color: var(--wp--preset--color--muted-dark); margin-bottom: 8px; }
 .xm-dash__bars { height: 140px; display: flex; align-items: flex-end; gap: 6px; }
@@ -245,4 +245,11 @@ main.xm-main > * { margin-block-start: 0; }
 	.xm-cta { padding: 40px 24px; border-radius: 24px; }
 	.xm-avatar { width: 120px; height: 120px; font-size: 42px; }
 	.wp-block-group.xm-footer__links { gap: 32px; }
+	.xm-metric__num { font-size: 30px; }
+	.xm-dash { padding: 20px; }
+}
+@media (max-width: 600px) {
+	.xm-header .wp-block-buttons { display: none; }
+	.wp-block-group.xm-header__inner { flex-wrap: nowrap; }
+	.xm-eyebrow-pill { font-size: 12px; letter-spacing: 0.05em; }
 }
