@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.3
+Version: 1.0.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -408,4 +408,84 @@ main.xm-article + .xm-section { padding-top: 72px; }
 	.xm-prose { font-size: 17px; }
 	.xm-prose .xm-takeaways, .xm-prose .xm-post-cta { padding: 22px 20px; }
 	.xm-meta { font-size: 14px; }
+}
+
+/* ---------- Landing pages (templates/page-landing.html and page-{slug}.html) ---------- */
+.xm-landing__content > * { margin-block: 0 !important; }
+.xm-landing .xm-section { padding-block: 88px; }
+.xm-landing .xm-section--tight { padding-block: 16px 56px; }
+
+/* Hero */
+.xm-lp-hero { padding-block: 56px 40px; }
+.wp-block-columns.xm-lp-hero__cols { gap: 56px; }
+.xm-lp-hero__cols > .wp-block-column > * { margin-block: 0; }
+.xm-lp-hero__cols > .wp-block-column > * + * { margin-block-start: 24px; }
+h1.xm-lp-hero__title { font-size: clamp(40px, 5vw, 66px); line-height: 1.02; letter-spacing: -0.03em; }
+h1.xm-lp-hero__title mark { padding: 0 0.12em; border-radius: 10px; color: inherit; }
+.xm-lp-hero .xm-lead { max-width: 580px; }
+.xm-lp-hero .xm-checklist { font-size: 15px; }
+.xm-lp-hero__img img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--wp--preset--color--line); box-shadow: 0 24px 48px -24px rgba(14, 15, 12, 0.28); }
+
+/* Split: photo + text */
+.wp-block-columns.xm-split { gap: 64px; }
+.xm-split > .wp-block-column > * { margin-block: 0; }
+.xm-split > .wp-block-column > * + * { margin-block-start: 20px; }
+.xm-split__img img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 24px; }
+.xm-split h2 { font-size: clamp(32px, 3.6vw, 46px); }
+.xm-statement { font-family: var(--wp--preset--font-family--space-grotesk); font-size: clamp(22px, 2.3vw, 30px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+.xm-body { font-size: 18px; line-height: 1.7; color: #3A3C35; }
+.has-ink-background-color .xm-body { color: #D9DAD3; }
+
+/* Founder note */
+.wp-block-group.xm-founder-note { gap: 20px; align-items: flex-start; }
+.xm-founder-note > p { margin: 0; }
+.xm-founder-note .xm-founder-note__text { font-size: 17px; line-height: 1.65; color: var(--wp--preset--color--muted); max-width: 640px; }
+.xm-founder-note .xm-initials { width: 56px; height: 56px; font-size: 19px; }
+
+/* Numbered rows (e.g. what you get) */
+.xm-rows > .wp-block-group + .wp-block-group { margin-block-start: 12px; }
+
+/* Cards with a link at the bottom */
+.xm-card__more { font-weight: 600; font-size: 15px; }
+.xm-card__more a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: #A8CC00; }
+.xm-card .xm-card__desc { margin: 0; }
+
+/* Results on dark */
+.xm-metric__brand { margin: 0; font-weight: 600; font-size: 15px; color: var(--wp--preset--color--ground); }
+.wp-block-group.xm-metric > * { margin-block: 0; }
+.wp-block-group.xm-metric > * + * { margin-block-start: 6px; }
+.xm-small-note { font-size: 14px; color: var(--wp--preset--color--muted); }
+.has-ink-background-color .xm-small-note { color: var(--wp--preset--color--muted-dark); }
+
+/* FAQ */
+.xm-faq { max-width: 880px; }
+.xm-faq > .wp-block-details { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: 16px; margin: 0; }
+.xm-faq > .wp-block-details + .wp-block-details { margin-block-start: 12px; }
+.xm-faq summary {
+	position: relative; list-style: none; cursor: pointer; padding: 20px 64px 20px 24px;
+	font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 600; font-size: 19px; line-height: 1.35;
+}
+.xm-faq summary::-webkit-details-marker { display: none; }
+.xm-faq summary::after {
+	content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+	display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+	background: var(--wp--preset--color--ink); color: var(--wp--preset--color--accent); font-size: 18px; line-height: 1;
+}
+.xm-faq details[open] summary::after { content: "\2013"; }
+.xm-faq details > p { margin: 0; padding: 0 24px 22px; font-size: 17px; line-height: 1.65; color: var(--wp--preset--color--muted); }
+.xm-faq details > p a { color: var(--wp--preset--color--ink); text-decoration-color: #A8CC00; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Two cards side by side (who it's for / pricing, big agency / founder-led) */
+.wp-block-columns.xm-pair { gap: 24px; }
+.xm-pair .xm-card { height: 100%; }
+.xm-pair .xm-card p { margin: 0; }
+.xm-pair .xm-card h3 { font-size: 26px; }
+
+@media (max-width: 781px) {
+	.xm-landing .xm-section { padding-block: 64px; }
+	.xm-lp-hero { padding-block: 32px 24px; }
+	.wp-block-columns.xm-lp-hero__cols, .wp-block-columns.xm-split { gap: 32px; }
+	.xm-split__img img { border-radius: 18px; }
+	.xm-faq summary { font-size: 17px; padding: 18px 56px 18px 18px; }
+	.xm-faq details > p { padding: 0 18px 18px; }
 }
