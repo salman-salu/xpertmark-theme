@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.5
+Version: 1.0.6
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -422,6 +422,7 @@ main.xm-article + .xm-section { padding-top: 72px; }
 .xm-lp-hero__cols > .wp-block-column > * + * { margin-block-start: 24px; }
 h1.xm-lp-hero__title { font-size: clamp(40px, 5vw, 66px); line-height: 1.02; letter-spacing: -0.03em; }
 h1.xm-lp-hero__title mark { padding: 0 0.12em; border-radius: 10px; color: inherit; }
+@media (min-width: 782px) { h1.xm-lp-hero__title mark { white-space: nowrap; } }
 .xm-lp-hero .xm-lead { max-width: 580px; }
 .xm-lp-hero .xm-checklist { font-size: 15px; }
 .xm-lp-hero__img img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--wp--preset--color--line); box-shadow: 0 24px 48px -24px rgba(14, 15, 12, 0.28); }
@@ -490,6 +491,11 @@ h1.xm-lp-hero__title mark { padding: 0 0.12em; border-radius: 10px; color: inher
 .xm-pair .xm-card p { margin: 0; }
 .xm-pair .xm-card h3 { font-size: 26px; }
 
+@media (max-width: 600px) {
+	.wp-block-group.xm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 16px; }
+	.xm-stat { padding-block: 20px; }
+	.xm-stat__num { font-size: 34px; }
+}
 @media (max-width: 781px) {
 	.xm-landing .xm-section { padding-block: 64px; }
 	.xm-landing__content + .xm-section { padding-top: 64px; }
