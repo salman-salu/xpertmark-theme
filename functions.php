@@ -64,3 +64,258 @@ function xpertmark_pattern_categories() {
 	);
 }
 add_action( 'init', 'xpertmark_pattern_categories' );
+
+/* -------------------------------------------------------------------------
+ * Blog posts: meta line, share links, author box, table of contents,
+ * reading progress bar. Used by templates/single.html.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Author shown on posts. Filter 'xpertmark_author_details' to change it.
+ */
+function xpertmark_author_details() {
+	return apply_filters(
+		'xpertmark_author_details',
+		array(
+			'name'     => 'Salman Saleem',
+			'role'     => 'Founder, XpertMark',
+			'initials' => 'SS',
+			'bio'      => 'Salman Saleem is the founder of XpertMark, a London-based performance marketing agency. He has 8+ years in performance marketing and has managed $30M+ in ad spend for 30+ brands on Google and Meta.',
+		)
+	);
+}
+
+/**
+ * Estimated reading time in minutes.
+ */
+function xpertmark_reading_minutes( $post_id ) {
+	$text  = wp_strip_all_tags( strip_shortcodes( (string) get_post_field( 'post_content', $post_id ) ) );
+	$words = str_word_count( $text );
+	return max( 1, (int) ceil( $words / 230 ) );
+}
+
+/**
+ * Small inline icons for the share links.
+ */
+function xpertmark_icon( $name ) {
+	$icons = array(
+		'linkedin' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-1.95 3.77-1.95 4.03 0 4.78 2.6 4.78 6V21h-4v-5c0-1.2-.02-2.75-1.7-2.75-1.7 0-1.95 1.3-1.95 2.65V21h-4z"/></svg>',
+		'x'        => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+		'facebook' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.2C16.6 2.1 15.4 2 14.2 2 11.4 2 10 3.7 10 6.4v2.1H7.2V12H10v10h4V12h2.8l.5-3.5z"/></svg>',
+		'email'    => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+		'link'     => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
+	);
+	return isset( $icons[ $name ] ) ? $icons[ $name ] : '';
+}
+
+/**
+ * Post ID for a server-rendered block.
+ */
+function xpertmark_block_post_id( $block ) {
+	if ( $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) {
+		return (int) $block->context['postId'];
+	}
+	return (int) get_the_ID();
+}
+
+/**
+ * Author, date and reading time under the post title.
+ */
+function xpertmark_render_post_meta( $attributes, $content, $block ) {
+	$post_id = xpertmark_block_post_id( $block );
+	if ( ! $post_id ) {
+		return '';
+	}
+	$author  = xpertmark_author_details();
+	$updated = ( get_post_modified_time( 'U', true, $post_id ) - get_post_time( 'U', true, $post_id ) ) > DAY_IN_SECONDS;
+	$label   = $updated ? __( 'Updated', 'xpertmark' ) : __( 'Published', 'xpertmark' );
+	$iso     = $updated ? get_post_modified_time( 'c', false, $post_id ) : get_post_time( 'c', false, $post_id );
+	$date    = $updated ? get_the_modified_date( 'j M Y', $post_id ) : get_the_date( 'j M Y', $post_id );
+	$minutes = xpertmark_reading_minutes( $post_id );
+
+	return sprintf(
+		'<div class="xm-meta"><span class="xm-initials" aria-hidden="true">%1$s</span><span class="xm-meta__author">%2$s</span><span class="xm-meta__sep" aria-hidden="true">·</span><span>%3$s <time datetime="%4$s">%5$s</time></span><span class="xm-meta__sep" aria-hidden="true">·</span><span>%6$s</span></div>',
+		esc_html( $author['initials'] ),
+		esc_html( $author['name'] ),
+		esc_html( $label ),
+		esc_attr( $iso ),
+		esc_html( $date ),
+		/* translators: %d: minutes */
+		esc_html( sprintf( _n( '%d min read', '%d min read', $minutes, 'xpertmark' ), $minutes ) )
+	);
+}
+
+/**
+ * Share links. variant "rail" = sticky column beside the article, "row" = centred row after it.
+ */
+function xpertmark_render_share( $attributes, $content, $block ) {
+	$post_id = xpertmark_block_post_id( $block );
+	if ( ! $post_id ) {
+		return '';
+	}
+	$variant = ( isset( $attributes['variant'] ) && 'row' === $attributes['variant'] ) ? 'row' : 'rail';
+	$url     = get_permalink( $post_id );
+	$title   = wp_strip_all_tags( get_the_title( $post_id ) );
+	$u       = rawurlencode( $url );
+	$t       = rawurlencode( $title );
+
+	$links = array(
+		'linkedin' => array( 'Share on LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' . $u ),
+		'x'        => array( 'Share on X', 'https://x.com/intent/post?url=' . $u . '&text=' . $t ),
+		'facebook' => array( 'Share on Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' . $u ),
+		'email'    => array( 'Share by email', 'mailto:?subject=' . $t . '&body=' . $u ),
+	);
+
+	$items = '';
+	foreach ( $links as $key => $link ) {
+		$items .= sprintf(
+			'<a href="%1$s" aria-label="%2$s" title="%2$s"%3$s>%4$s</a>',
+			esc_url( $link[1], array( 'https', 'mailto' ) ),
+			esc_attr( $link[0] ),
+			'email' === $key ? '' : ' target="_blank" rel="noopener noreferrer"',
+			xpertmark_icon( $key )
+		);
+	}
+	$items .= sprintf(
+		'<button type="button" data-xm-copy="%1$s" aria-label="Copy link" title="Copy link">%2$s</button>',
+		esc_attr( $url ),
+		xpertmark_icon( 'link' )
+	);
+
+	if ( 'row' === $variant ) {
+		return '<div class="xm-share-row"><p>' . esc_html__( 'Share this article', 'xpertmark' ) . '</p><div class="xm-share">' . $items . '</div></div>';
+	}
+	return '<div class="xm-share xm-share--rail" aria-label="' . esc_attr__( 'Share this article', 'xpertmark' ) . '">' . $items . '</div>';
+}
+
+/**
+ * Author box at the end of a post.
+ */
+function xpertmark_render_author_box() {
+	$author = xpertmark_author_details();
+	return sprintf(
+		'<section class="xm-author" aria-label="%1$s"><span class="xm-initials xm-initials--lg" aria-hidden="true">%2$s</span><p class="xm-author__name">%3$s</p><p class="xm-author__role">%4$s</p><p class="xm-author__bio">%5$s</p></section>',
+		esc_attr__( 'About the author', 'xpertmark' ),
+		esc_html( $author['initials'] ),
+		esc_html( $author['name'] ),
+		esc_html( $author['role'] ),
+		esc_html( $author['bio'] )
+	);
+}
+
+/**
+ * Register the three server-rendered blocks used in single.html.
+ */
+function xpertmark_register_article_blocks() {
+	$context = array( 'postId', 'postType' );
+	register_block_type(
+		'xpertmark/post-meta',
+		array(
+			'render_callback' => 'xpertmark_render_post_meta',
+			'uses_context'    => $context,
+		)
+	);
+	register_block_type(
+		'xpertmark/share',
+		array(
+			'render_callback' => 'xpertmark_render_share',
+			'uses_context'    => $context,
+			'attributes'      => array(
+				'variant' => array(
+					'type'    => 'string',
+					'default' => 'rail',
+				),
+			),
+		)
+	);
+	register_block_type(
+		'xpertmark/author-box',
+		array(
+			'render_callback' => 'xpertmark_render_author_box',
+			'uses_context'    => $context,
+		)
+	);
+}
+add_action( 'init', 'xpertmark_register_article_blocks' );
+
+/**
+ * Table of contents: built from the post's H2 headings and placed before the first one.
+ */
+function xpertmark_table_of_contents( $content ) {
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	if ( false !== strpos( $content, 'class="xm-toc' ) ) {
+		return $content;
+	}
+	if ( ! preg_match_all( '/<h2\b([^>]*)>(.*?)<\/h2>/is', $content, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) || count( $matches ) < 3 ) {
+		return $content;
+	}
+
+	$items  = '';
+	$used   = array();
+	$shift  = 0;
+	$first  = null;
+	foreach ( $matches as $match ) {
+		$whole  = $match[0][0];
+		$offset = $match[0][1] + $shift;
+		$attrs  = $match[1][0];
+		$label  = trim( wp_strip_all_tags( $match[2][0] ) );
+		if ( '' === $label ) {
+			continue;
+		}
+		if ( null === $first ) {
+			$first = $offset;
+		}
+		if ( preg_match( '/\sid=(["\'])([^"\']+)\1/', $attrs, $id_match ) ) {
+			$id = $id_match[2];
+		} else {
+			$base = sanitize_title( $label );
+			$base = '' !== $base ? $base : 'section';
+			$id   = $base;
+			$n    = 2;
+			while ( isset( $used[ $id ] ) ) {
+				$id = $base . '-' . $n++;
+			}
+			$new     = '<h2' . $attrs . ' id="' . esc_attr( $id ) . '">' . $match[2][0] . '</h2>';
+			$content = substr_replace( $content, $new, $offset, strlen( $whole ) );
+			$shift  += strlen( $new ) - strlen( $whole );
+		}
+		$used[ $id ] = true;
+		$items      .= '<li><a href="#' . esc_attr( $id ) . '">' . esc_html( html_entity_decode( $label, ENT_QUOTES, 'UTF-8' ) ) . '</a></li>';
+	}
+
+	if ( null === $first || '' === $items ) {
+		return $content;
+	}
+	$toc = '<details class="xm-toc" open><summary>' . esc_html__( 'Table of contents', 'xpertmark' ) . '</summary><ul>' . $items . '</ul></details>';
+	return substr_replace( $content, $toc, $first, 0 );
+}
+add_filter( 'the_content', 'xpertmark_table_of_contents', 20 );
+
+/**
+ * Reading progress bar and copy-link script on single posts.
+ */
+function xpertmark_article_assets() {
+	if ( ! is_singular( 'post' ) ) {
+		return;
+	}
+	wp_enqueue_script(
+		'xpertmark-article',
+		get_theme_file_uri( 'assets/js/article.js' ),
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'xpertmark_article_assets' );
+
+function xpertmark_progress_bar() {
+	if ( is_singular( 'post' ) ) {
+		echo '<div class="xm-progress" aria-hidden="true"></div>';
+	}
+}
+add_action( 'wp_body_open', 'xpertmark_progress_bar' );

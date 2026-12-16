@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.2
+Version: 1.0.3
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -252,4 +252,160 @@ main.xm-main > * { margin-block-start: 0; }
 	.xm-header .wp-block-buttons { display: none; }
 	.wp-block-group.xm-header__inner { flex-wrap: nowrap; }
 	.xm-eyebrow-pill { font-size: 12px; letter-spacing: 0.05em; }
+}
+
+/* ---------- Blog post (templates/single.html) ---------- */
+.xm-progress {
+	position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100000; pointer-events: none;
+	background: var(--wp--preset--color--accent); transform: scaleX(0); transform-origin: 0 50%;
+}
+.admin-bar .xm-progress { top: 32px; }
+.xm-article { padding: 56px clamp(20px, 4vw, 40px) 16px; }
+main.xm-article > * { margin-block: 0; }
+
+/* Head: category pill, title, byline */
+.xm-article__head { max-width: 880px; margin-inline: auto; text-align: center; }
+.xm-article__head > * { margin-block: 0; }
+.xm-article__head > * + * { margin-block-start: 20px; }
+.xm-article__cat { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.xm-article__cat a {
+	display: inline-block; padding: 6px 14px; border-radius: 999px; text-decoration: none;
+	background: var(--wp--preset--color--accent); color: var(--wp--preset--color--ink);
+}
+.xm-article__cat .wp-block-post-terms__separator { display: none; }
+.xm-article__cat a + a { margin-left: 6px; }
+h1.xm-article__title { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.025em; }
+.xm-meta {
+	display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px;
+	font-size: 15px; color: var(--wp--preset--color--muted);
+}
+.xm-meta__author { font-weight: 600; color: var(--wp--preset--color--ink); }
+.xm-initials {
+	display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%;
+	background: var(--wp--preset--color--ink); color: var(--wp--preset--color--accent);
+	font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: 13px; letter-spacing: 0.02em;
+}
+.xm-initials--lg { width: 72px; height: 72px; font-size: 24px; }
+
+/* Cover */
+main.xm-article > .xm-article__image { max-width: 1040px; margin: 40px auto 0; }
+.xm-article__image img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--wp--preset--color--line); }
+
+/* Body: share rail + reading column */
+main.xm-article > .xm-article__body {
+	display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 720px) minmax(0, 1fr);
+	column-gap: 48px; margin-block-start: 56px;
+}
+.xm-article__body > * { grid-column: 2; margin: 0 !important; }
+.xm-article__body > .xm-share--rail { grid-column: 1; grid-row: 1; justify-self: end; align-self: start; position: sticky; top: 40px; }
+.admin-bar .xm-article__body > .xm-share--rail { top: 72px; }
+
+/* Share buttons */
+.xm-share { display: flex; gap: 10px; }
+.xm-share--rail { flex-direction: column; }
+.xm-share a, .xm-share button {
+	display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; cursor: pointer;
+	border: 1px solid var(--wp--preset--color--line); background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--ink); text-decoration: none; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.xm-share a:hover, .xm-share button:hover, .xm-share a:focus-visible, .xm-share button:focus-visible {
+	background: var(--wp--preset--color--ink); border-color: var(--wp--preset--color--ink); color: var(--wp--preset--color--accent);
+}
+.xm-share button.is-copied { background: var(--wp--preset--color--accent); border-color: var(--wp--preset--color--accent); color: var(--wp--preset--color--ink); }
+.xm-share svg { width: 18px; height: 18px; }
+main.xm-article > .xm-share-row { max-width: 720px; margin: 56px auto 0; padding-top: 32px; border-top: 1px solid var(--wp--preset--color--line); text-align: center; }
+.xm-share-row p { margin: 0 0 14px; font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 600; font-size: 18px; }
+.xm-share-row .xm-share { justify-content: center; }
+
+/* Author box */
+main.xm-article > .xm-author { max-width: 640px; margin: 48px auto 0; text-align: center; }
+.xm-author p { margin: 0; }
+.xm-author__name { margin-top: 14px !important; font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: 20px; }
+.xm-author__role { margin-top: 2px !important; font-size: 14px; color: var(--wp--preset--color--muted); }
+.xm-author__bio { margin-top: 14px !important; font-size: 16px; line-height: 1.6; color: var(--wp--preset--color--muted); }
+main.xm-article + .xm-section { padding-top: 72px; }
+
+/* Article text */
+.xm-prose { font-size: 18px; line-height: 1.75; color: #2B2C28; }
+.xm-prose > * { margin-block: 0; }
+.xm-prose > * + * { margin-block-start: 1.2em; }
+.xm-prose h2 {
+	font-size: clamp(26px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -0.015em; color: var(--wp--preset--color--ink);
+	margin-block-start: 2.1em; scroll-margin-top: 24px;
+}
+.xm-prose h3 { font-size: 22px; line-height: 1.3; margin-block-start: 1.8em; color: var(--wp--preset--color--ink); }
+.admin-bar .xm-prose h2 { scroll-margin-top: 56px; }
+.xm-prose a:where(:not(.wp-element-button)) {
+	color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-thickness: 2px;
+	text-underline-offset: 3px; text-decoration-color: #A8CC00;
+}
+.xm-prose a:where(:not(.wp-element-button)):hover { text-decoration-color: var(--wp--preset--color--ink); }
+.xm-prose strong { color: var(--wp--preset--color--ink); font-weight: 600; }
+.xm-prose ul, .xm-prose ol { padding-left: 1.3em; }
+.xm-prose li + li { margin-top: 0.45em; }
+.xm-prose ul > li::marker { color: #8DB300; }
+.xm-prose ol > li::marker { font-weight: 600; color: var(--wp--preset--color--ink); }
+
+/* Images in posts */
+.xm-prose .wp-block-image { margin-block: 2em; }
+.xm-prose .wp-block-image img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.xm-prose .wp-block-image figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; text-align: center; color: var(--wp--preset--color--muted); }
+
+/* Tables in posts */
+.xm-prose .wp-block-table { overflow-x: auto; }
+.xm-prose .wp-block-table table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; background: var(--wp--preset--color--surface); }
+.xm-prose .wp-block-table th, .xm-prose .wp-block-table td { border: 1px solid var(--wp--preset--color--line); padding: 12px 16px; text-align: left; vertical-align: top; }
+.xm-prose .wp-block-table thead { border: 0; }
+.xm-prose .wp-block-table thead th { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--ground); border-color: var(--wp--preset--color--ink); font-weight: 600; }
+.xm-prose .wp-block-table tbody tr:nth-child(even) td { background: #FAFAF6; }
+
+/* Key takeaways box */
+.xm-prose .xm-takeaways { background: #F6FBDD; border: 1px solid #E3EDB8; border-left: 5px solid var(--wp--preset--color--ink); border-radius: 14px; padding: 24px 28px; }
+.xm-takeaways > * { margin-block: 0; }
+.xm-takeaways > * + * { margin-block-start: 12px; }
+.xm-takeaways__title { font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: 21px; line-height: 1.25; color: var(--wp--preset--color--ink); }
+.xm-takeaways ul { font-size: 16px; line-height: 1.6; }
+.xm-takeaways ul > li::marker { color: var(--wp--preset--color--ink); }
+
+/* Table of contents (added automatically before the first H2) */
+.xm-prose .xm-toc { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: 14px; }
+.xm-toc summary {
+	display: flex; align-items: center; gap: 12px; padding: 18px 24px; cursor: pointer; list-style: none;
+	font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: 19px; color: var(--wp--preset--color--ink);
+}
+.xm-toc summary::-webkit-details-marker { display: none; }
+.xm-toc summary::before {
+	content: "+"; display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px;
+	background: var(--wp--preset--color--ink); color: var(--wp--preset--color--accent); font-size: 18px; line-height: 1;
+}
+.xm-toc[open] summary::before { content: "\2013"; }
+.xm-toc ul { list-style: none; margin: 0; padding: 16px 24px 20px; border-top: 1px solid var(--wp--preset--color--line); font-size: 16px; line-height: 1.5; }
+.xm-toc li + li { margin-top: 8px; }
+.xm-prose .xm-toc a { text-decoration: none; }
+.xm-prose .xm-toc a:hover { text-decoration: underline; text-decoration-color: #A8CC00; }
+
+/* Small note and audit box inside posts */
+.xm-prose .xm-post-note { background: var(--wp--preset--color--surface); border: 1px dashed #C9CBBF; border-radius: 12px; padding: 16px 20px; font-size: 16px; line-height: 1.6; }
+.xm-prose .xm-post-cta { background: var(--wp--preset--color--ink); color: #D9DAD3; border-radius: 18px; padding: 32px; }
+.xm-post-cta > * { margin-block: 0; }
+.xm-post-cta > * + * { margin-block-start: 14px; }
+.xm-post-cta__title { font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: 26px; line-height: 1.2; color: #FFFFFF; }
+.xm-post-cta__title mark { background: transparent; color: var(--wp--preset--color--accent); }
+.xm-post-cta p { font-size: 17px; line-height: 1.6; }
+.xm-post-cta .wp-block-buttons { margin-block-start: 22px; }
+.xm-post-cta .wp-block-button__link { background: var(--wp--preset--color--accent); color: var(--wp--preset--color--ink); font-weight: 700; }
+
+@media (max-width: 1023px) {
+	main.xm-article > .xm-article__body { grid-template-columns: minmax(0, 1fr); max-width: 720px; margin-inline: auto; }
+	.xm-article__body > * { grid-column: 1; }
+	.xm-article__body > .xm-share--rail { display: none; }
+}
+@media (max-width: 600px) {
+	.xm-article { padding-top: 32px; }
+	main.xm-article > .xm-article__image { margin-top: 28px; }
+	.xm-article__image img { border-radius: 12px; }
+	main.xm-article > .xm-article__body { margin-block-start: 36px; }
+	.xm-prose { font-size: 17px; }
+	.xm-prose .xm-takeaways, .xm-prose .xm-post-cta { padding: 22px 20px; }
+	.xm-meta { font-size: 14px; }
 }
