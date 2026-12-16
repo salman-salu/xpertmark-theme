@@ -319,3 +319,61 @@ function xpertmark_progress_bar() {
 	}
 }
 add_action( 'wp_body_open', 'xpertmark_progress_bar' );
+
+/**
+ * Animated hero visuals for landing pages.
+ * Block: xpertmark/hero-visual, attribute "variant" (audit | google | meta | london).
+ * The SVG lives in assets/visuals/<variant>.svg; the motion is plain CSS in style.css.
+ */
+function xpertmark_hero_visual_variants() {
+	return array(
+		'audit'  => __( 'Animated example of a free ad account audit: each area is checked in turn, leaks are counted and a fix list is built', 'xpertmark' ),
+		'google' => __( 'Animated example of a Google Ads account moving above break-even ROAS as wasted search terms are added as negatives', 'xpertmark' ),
+		'meta'   => __( 'Animated creative testing map for Meta ads: creatives sorted by hook rate and ROAS, with the winner moving into the scale corner', 'xpertmark' ),
+		'london' => __( 'Animated map with XpertMark in London connected to campaigns in the UK, Europe, the Middle East and Asia', 'xpertmark' ),
+	);
+}
+
+function xpertmark_render_hero_visual( $attributes ) {
+	$variants = xpertmark_hero_visual_variants();
+	$variant  = isset( $attributes['variant'], $variants[ $attributes['variant'] ] ) ? $attributes['variant'] : 'audit';
+	$file     = get_theme_file_path( 'assets/visuals/' . $variant . '.svg' );
+	if ( ! file_exists( $file ) ) {
+		return '';
+	}
+	$svg     = file_get_contents( $file ); // Theme-owned static file.
+	$wrapper = get_block_wrapper_attributes(
+		array(
+			'class'      => 'xm-visual xm-visual--' . $variant,
+			'role'       => 'img',
+			'aria-label' => $variants[ $variant ],
+		)
+	);
+	return sprintf( '<figure %1$s><div class="xm-visual__glow" aria-hidden="true"></div>%2$s</figure>', $wrapper, $svg );
+}
+
+function xpertmark_register_hero_visual() {
+	wp_register_script(
+		'xpertmark-hero-visual-editor',
+		get_theme_file_uri( 'assets/js/hero-visual-editor.js' ),
+		array( 'wp-blocks', 'wp-element', 'wp-server-side-render', 'wp-block-editor', 'wp-components' ),
+		wp_get_theme()->get( 'Version' ),
+		true
+	);
+	register_block_type(
+		'xpertmark/hero-visual',
+		array(
+			'api_version'     => 3,
+			'editor_script'   => 'xpertmark-hero-visual-editor',
+			'render_callback' => 'xpertmark_render_hero_visual',
+			'attributes'      => array(
+				'variant'   => array(
+					'type'    => 'string',
+					'default' => 'audit',
+				),
+				'className' => array( 'type' => 'string' ),
+			),
+		)
+	);
+}
+add_action( 'init', 'xpertmark_register_hero_visual' );
