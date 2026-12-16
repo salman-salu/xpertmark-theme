@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.6
+Version: 1.0.7
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -488,7 +488,8 @@ h1.xm-lp-hero__title mark { padding: 0 0.12em; border-radius: 10px; color: inher
 /* Two cards side by side (who it's for / pricing, big agency / founder-led) */
 .wp-block-columns.xm-pair { gap: 24px; }
 .xm-pair .xm-card { height: 100%; }
-.xm-pair .xm-card p { margin: 0; }
+.xm-pair .xm-card > * { margin-block: 0; }
+.xm-pair .xm-card > * + * { margin-block-start: 12px; }
 .xm-pair .xm-card h3 { font-size: 26px; }
 
 @media (max-width: 600px) {
