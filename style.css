@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.4
+Version: 1.0.5
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -443,12 +443,16 @@ h1.xm-lp-hero__title mark { padding: 0 0.12em; border-radius: 10px; color: inher
 .xm-founder-note .xm-initials { width: 56px; height: 56px; font-size: 19px; }
 
 /* Numbered rows (e.g. what you get) */
-.xm-rows > .wp-block-group + .wp-block-group { margin-block-start: 12px; }
+.xm-rows > .wp-block-group + .wp-block-group { margin-block-start: 10px; }
+.xm-rows > .wp-block-group.xm-pain { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); padding: 16px 20px; align-items: center; }
+.xm-band .xm-rows > .wp-block-group.xm-pain { background: var(--wp--preset--color--ground); border-color: transparent; }
+.xm-rows .xm-pain__title { font-size: 17px; }
+.xm-rows .xm-pain .xm-pain__desc { margin-block-start: 2px; }
 
 /* Cards with a link at the bottom */
 .xm-card__more { font-weight: 600; font-size: 15px; }
 .xm-card__more a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: #A8CC00; }
-.xm-card .xm-card__desc { margin: 0; }
+.xm-card .xm-card__desc { font-size: 16px; }
 
 /* Results on dark */
 .xm-metric__brand { margin: 0; font-weight: 600; font-size: 15px; color: var(--wp--preset--color--ground); }
@@ -456,6 +460,11 @@ h1.xm-lp-hero__title mark { padding: 0 0.12em; border-radius: 10px; color: inher
 .wp-block-group.xm-metric > * + * { margin-block-start: 6px; }
 .xm-small-note { font-size: 14px; color: var(--wp--preset--color--muted); }
 .has-ink-background-color .xm-small-note { color: var(--wp--preset--color--muted-dark); }
+
+/* Last content section (FAQ) sits on a white band, then the CTA band */
+.xm-landing__content > .xm-section:last-child { background: var(--wp--preset--color--surface); border-block: 1px solid var(--wp--preset--color--line); }
+.xm-landing__content + .xm-section { padding-top: 88px; }
+.xm-landing__content > .xm-section:last-child .xm-faq > .wp-block-details { background: var(--wp--preset--color--ground); border-color: transparent; }
 
 /* FAQ */
 .xm-faq { max-width: 880px; }
@@ -483,6 +492,7 @@ h1.xm-lp-hero__title mark { padding: 0 0.12em; border-radius: 10px; color: inher
 
 @media (max-width: 781px) {
 	.xm-landing .xm-section { padding-block: 64px; }
+	.xm-landing__content + .xm-section { padding-top: 64px; }
 	.xm-lp-hero { padding-block: 32px 24px; }
 	.wp-block-columns.xm-lp-hero__cols, .wp-block-columns.xm-split { gap: 32px; }
 	.xm-split__img img { border-radius: 18px; }
