@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.9
+Version: 1.0.10
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -632,3 +632,17 @@ figure.xm-visual { margin: 0; }
 .xm-visual .xv-l-ping { animation: xv-l-ping 2.4s ease-out infinite; transform-box:fill-box;transform-origin:center; }
 .xm-visual .xv-l-ping2 { animation-delay: 1.2s; }
 @media (prefers-reduced-motion: reduce) { .xm-visual *, .xm-visual__glow { animation: none !important; } }
+
+/* ---------- Case study result card (landing hero, right column) ---------- */
+.xm-cs-card { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--ground); border-radius: 24px; padding: 32px 32px 14px;
+	box-shadow: 0 0 0 1px #23241E, 0 50px 90px -45px rgba(212, 255, 58, 0.55), 0 30px 60px -30px rgba(14, 15, 12, 0.45); }
+.xm-cs-card > * { margin-block: 0 !important; }
+.xm-cs-card__label { font-family: var(--wp--preset--font-family--space-grotesk); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8D9083; }
+.xm-cs-card__big { font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: clamp(52px, 6.5vw, 84px); line-height: 1; letter-spacing: -0.03em; color: var(--wp--preset--color--accent); margin-top: 16px !important; }
+.xm-cs-card__sub { color: var(--wp--preset--color--muted-dark); font-size: 15px; line-height: 1.45; margin-top: 10px !important; margin-bottom: 20px !important; }
+.xm-cs-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #2A2B25; padding: 14px 0; }
+.xm-cs-row > * { margin: 0 !important; }
+.xm-cs-row__label { color: var(--wp--preset--color--muted-dark); font-size: 15px; }
+.xm-cs-row__value { font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: 18px; text-align: right; white-space: nowrap; }
+.xm-cs-meta { color: var(--wp--preset--color--muted); font-size: 15px; }
+@media (max-width: 600px) { .xm-cs-card { padding: 24px 22px 10px; } }
