@@ -377,3 +377,109 @@ function xpertmark_register_hero_visual() {
 	);
 }
 add_action( 'init', 'xpertmark_register_hero_visual' );
+
+/**
+ * Free tools: block xpertmark/calculator, attribute "tool"
+ * (break-even-roas | ad-budget | max-cpc | ab-test | utm-builder).
+ * Fields are rendered server-side; assets/js/calculators.js does the maths in the browser.
+ */
+function xpertmark_calculator_tools() {
+	return array(
+		'break-even-roas' => array(
+			'title'  => __( 'Break-even ROAS calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'aov', __( 'Average order value', 'xpertmark' ), 'money', 80 ),
+				array( 'cogs', __( 'Product cost per order', 'xpertmark' ), 'money', 32 ),
+				array( 'ship', __( 'Shipping and packing per order', 'xpertmark' ), 'money', 6 ),
+				array( 'fees', __( 'Payment and platform fees', 'xpertmark' ), 'pct', 3 ),
+				array( 'profit', __( 'Profit you want to keep per order (optional)', 'xpertmark' ), 'pct', 10 ),
+				array( 'roas', __( 'Your current ROAS (optional)', 'xpertmark' ), 'x', '' ),
+			),
+		),
+		'ad-budget'       => array(
+			'title'  => __( 'Ad budget calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'goal', __( 'Monthly revenue you want from ads', 'xpertmark' ), 'money', 20000 ),
+				array( 'aov', __( 'Average order value', 'xpertmark' ), 'money', 80 ),
+				array( 'cr', __( 'Website conversion rate', 'xpertmark' ), 'pct', 2.5 ),
+				array( 'cpc', __( 'Expected cost per click', 'xpertmark' ), 'money', 0.7 ),
+				array( 'margin', __( 'Profit margin before ads', 'xpertmark' ), 'pct', 50 ),
+			),
+		),
+		'max-cpc'         => array(
+			'title'  => __( 'Max CPC and target CPA calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'aov', __( 'Average order value (or value of a lead)', 'xpertmark' ), 'money', 80 ),
+				array( 'margin', __( 'Profit margin before ads', 'xpertmark' ), 'pct', 40 ),
+				array( 'cr', __( 'Conversion rate from click to sale', 'xpertmark' ), 'pct', 2.5 ),
+				array( 'keep', __( 'Profit you want to keep per sale', 'xpertmark' ), 'money', 8 ),
+			),
+		),
+		'ab-test'         => array(
+			'title'  => __( 'A/B test significance calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'va', __( 'Version A: visitors', 'xpertmark' ), 'num', 4000 ),
+				array( 'ca', __( 'Version A: conversions', 'xpertmark' ), 'num', 80 ),
+				array( 'vb', __( 'Version B: visitors', 'xpertmark' ), 'num', 4000 ),
+				array( 'cb', __( 'Version B: conversions', 'xpertmark' ), 'num', 104 ),
+			),
+		),
+		'utm-builder'     => array(
+			'title'  => __( 'UTM builder', 'xpertmark' ),
+			'fields' => array(
+				array( 'url', __( 'Page URL', 'xpertmark' ), 'text', 'https://example.com/products/large-planter' ),
+				array( 'source', __( 'Source (utm_source)', 'xpertmark' ), 'text', 'meta' ),
+				array( 'medium', __( 'Medium (utm_medium)', 'xpertmark' ), 'text', 'paid-social' ),
+				array( 'campaign', __( 'Campaign (utm_campaign)', 'xpertmark' ), 'text', 'uk_prospecting_spring-sale' ),
+				array( 'content', __( 'Content (utm_content, optional)', 'xpertmark' ), 'text', 'video_founder-story_v2' ),
+				array( 'term', __( 'Term (utm_term, optional)', 'xpertmark' ), 'text', '' ),
+			),
+		),
+	);
+}
+
+function xpertmark_render_calculator( $attributes ) {
+	$tools = xpertmark_calculator_tools();
+	$tool  = isset( $attributes['tool'], $tools[ $attributes['tool'] ] ) ? $attributes['tool'] : 'break-even-roas';
+	$cfg   = $tools[ $tool ];
+	wp_enqueue_script( 'xpertmark-calculators', get_theme_file_uri( 'assets/js/calculators.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$uid    = wp_unique_id( 'xmc-' );
+	$money  = 'utm-builder' !== $tool && 'ab-test' !== $tool;
+	$fields = '';
+	foreach ( $cfg['fields'] as $f ) {
+		list( $key, $label, $type, $default ) = $f;
+		$id    = $uid . '-' . $key;
+		$attrs = 'text' === $type ? 'type="text" inputmode="url" spellcheck="false"' : 'type="number" inputmode="decimal" min="0" step="any"';
+		$affix = '';
+		if ( 'money' === $type ) { $affix = '<span class="xm-calc__affix xm-calc__cur" aria-hidden="true">£</span>'; }
+		if ( 'pct' === $type ) { $affix = '<span class="xm-calc__affix xm-calc__affix--end" aria-hidden="true">%</span>'; }
+		if ( 'x' === $type ) { $affix = '<span class="xm-calc__affix xm-calc__affix--end" aria-hidden="true">x</span>'; }
+		$fields .= sprintf(
+			'<div class="xm-calc__field xm-calc__field--%5$s%6$s"><label for="%1$s">%2$s</label><div class="xm-calc__input">%3$s<input id="%1$s" name="%4$s" %7$s value="%8$s"></div></div>',
+			esc_attr( $id ), esc_html( $label ), $affix, esc_attr( $key ), esc_attr( $type ), 'text' === $type ? ' xm-calc__field--wide' : '', $attrs, esc_attr( $default )
+		);
+	}
+	$currency = $money ? '<div class="xm-calc__currency"><label for="' . esc_attr( $uid ) . '-cur">' . esc_html__( 'Currency', 'xpertmark' ) . '</label><select id="' . esc_attr( $uid ) . '-cur" name="currency"><option value="£">£ GBP</option><option value="$">$ USD</option><option value="€">€ EUR</option></select></div>' : '';
+	$wrapper  = get_block_wrapper_attributes( array( 'class' => 'xm-calc xm-calc--' . $tool, 'data-tool' => $tool ) );
+	return sprintf(
+		'<div %1$s><div class="xm-calc__head"><p class="xm-calc__title">%2$s</p>%3$s</div><form class="xm-calc__form" onsubmit="return false" novalidate>%4$s</form><div class="xm-calc__out" aria-live="polite"><noscript>%5$s</noscript></div></div>',
+		$wrapper, esc_html( $cfg['title'] ), $currency, $fields, esc_html__( 'Turn on JavaScript to use this calculator.', 'xpertmark' )
+	);
+}
+
+function xpertmark_register_calculator() {
+	wp_register_script( 'xpertmark-calculator-editor', get_theme_file_uri( 'assets/js/calculator-editor.js' ), array( 'wp-blocks', 'wp-element', 'wp-server-side-render', 'wp-block-editor', 'wp-components' ), wp_get_theme()->get( 'Version' ), true );
+	register_block_type(
+		'xpertmark/calculator',
+		array(
+			'api_version'     => 3,
+			'editor_script'   => 'xpertmark-calculator-editor',
+			'render_callback' => 'xpertmark_render_calculator',
+			'attributes'      => array(
+				'tool'      => array( 'type' => 'string', 'default' => 'break-even-roas' ),
+				'className' => array( 'type' => 'string' ),
+			),
+		)
+	);
+}
+add_action( 'init', 'xpertmark_register_calculator' );

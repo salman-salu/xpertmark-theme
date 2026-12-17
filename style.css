@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.10
+Version: 1.0.11
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -646,3 +646,49 @@ figure.xm-visual { margin: 0; }
 .xm-cs-row__value { font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: 18px; text-align: right; white-space: nowrap; }
 .xm-cs-meta { color: var(--wp--preset--color--muted); font-size: 15px; }
 @media (max-width: 600px) { .xm-cs-card { padding: 24px 22px 10px; } }
+
+/* ---------- Free tools: xpertmark/calculator ---------- */
+.xm-calc { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: 24px; padding: 28px; margin-block: 32px; box-shadow: 0 30px 60px -40px rgba(14, 15, 12, 0.35); }
+.xm-calc__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.xm-calc__title { margin: 0; font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.xm-calc__currency { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--wp--preset--color--muted); }
+.xm-calc__currency select { font: inherit; padding: 6px 10px; border: 1px solid var(--wp--preset--color--line); border-radius: 10px; background: var(--wp--preset--color--ground); color: var(--wp--preset--color--ink); }
+.xm-calc__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.xm-calc__field { display: flex; flex-direction: column; gap: 6px; }
+.xm-calc__field--wide { grid-column: 1 / -1; }
+.xm-calc__field label { font-size: 14px; font-weight: 600; color: var(--wp--preset--color--ink); }
+.xm-calc__input { position: relative; display: flex; align-items: center; }
+.xm-calc__input input { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 1.5px solid var(--wp--preset--color--line); border-radius: 12px; background: var(--wp--preset--color--ground); color: var(--wp--preset--color--ink); }
+.xm-calc__input input:focus { outline: none; border-color: var(--wp--preset--color--ink); box-shadow: 0 0 0 3px rgba(212, 255, 58, 0.6); }
+.xm-calc__field--money input { padding-left: 32px; }
+.xm-calc__field--pct input, .xm-calc__field--x input { padding-right: 34px; }
+.xm-calc__affix { position: absolute; left: 14px; font-size: 16px; color: var(--wp--preset--color--muted); pointer-events: none; }
+.xm-calc__affix--end { left: auto; right: 14px; }
+.xm-calc__field--text input { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; }
+.xm-calc__out { margin-top: 24px; }
+.xm-calc__result { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--ground); border-radius: 18px; padding: 24px 26px; }
+.xm-calc__result.is-empty { background: var(--wp--preset--color--ground); color: var(--wp--preset--color--muted); }
+.xm-calc__result.is-bad { box-shadow: inset 4px 0 0 #FF6B4A; }
+.xm-calc__result.is-good { box-shadow: inset 4px 0 0 var(--wp--preset--color--accent); }
+.xm-calc__big-label { margin: 0; font-family: var(--wp--preset--font-family--space-grotesk); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8D9083; }
+.xm-calc__big { margin: 6px 0 14px; font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: clamp(40px, 6vw, 60px); line-height: 1; letter-spacing: -0.03em; color: var(--wp--preset--color--accent); }
+.xm-calc__rows { margin: 0; }
+.xm-calc__rows div { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid #2A2B25; padding: 11px 0; }
+.xm-calc__rows dt { color: var(--wp--preset--color--muted-dark); font-size: 15px; }
+.xm-calc__rows dd { margin: 0; font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: 17px; text-align: right; }
+.xm-calc__note { margin: 14px 0 0; font-size: 15px; line-height: 1.55; color: var(--wp--preset--color--muted-dark); }
+.xm-calc__result.is-empty .xm-calc__note { margin: 0; color: var(--wp--preset--color--muted); }
+.xm-calc__note a { color: var(--wp--preset--color--accent); font-weight: 600; }
+.xm-calc__note strong { color: var(--wp--preset--color--ground); }
+.xm-calc__url { margin: 10px 0 14px; word-break: break-all; }
+.xm-calc__url code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: var(--wp--preset--color--accent); background: none; }
+.xm-calc__copy { font: inherit; font-weight: 600; font-size: 15px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--wp--preset--color--accent); color: var(--wp--preset--color--ink); cursor: pointer; }
+@media (max-width: 600px) { .xm-calc { padding: 20px; } .xm-calc__form { grid-template-columns: 1fr; } }
+
+/* Free tool pages */
+.xm-lp-hero--tool .xm-tool-hero { max-width: 820px; margin-inline: auto; text-align: center; }
+.xm-lp-hero--tool .xm-tool-hero .xm-lead { margin-inline: auto; max-width: 640px; }
+.xm-tool-wrap, .xm-tool-guide { max-width: 820px; margin-inline: auto; }
+.xm-tool-guide { max-width: 760px; }
+.xm-tool-wrap .xm-calc { margin-block: 0; }
+.xm-prose .xm-post-note { font-size: 16px; }
