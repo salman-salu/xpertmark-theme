@@ -380,7 +380,7 @@ add_action( 'init', 'xpertmark_register_hero_visual' );
 
 /**
  * Free tools: block xpertmark/calculator, attribute "tool"
- * (break-even-roas | ad-budget | max-cpc | ab-test | utm-builder).
+ * (break-even-roas | ad-budget | max-cpc | ab-test | utm-builder | app-cac).
  * Fields are rendered server-side; assets/js/calculators.js does the maths in the browser.
  */
 function xpertmark_calculator_tools() {
@@ -422,6 +422,18 @@ function xpertmark_calculator_tools() {
 				array( 'ca', __( 'Version A: conversions', 'xpertmark' ), 'num', 80 ),
 				array( 'vb', __( 'Version B: visitors', 'xpertmark' ), 'num', 4000 ),
 				array( 'cb', __( 'Version B: conversions', 'xpertmark' ), 'num', 104 ),
+			),
+		),
+		'app-cac'         => array(
+			'title'  => __( 'App CAC and payback calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'cpi', __( 'Cost per install (CPI)', 'xpertmark' ), 'money', 1.5 ),
+				array( 'signup', __( 'Install to signup', 'xpertmark' ), 'pct', 30 ),
+				array( 'pay', __( 'Signup to paying (or funded) user', 'xpertmark' ), 'pct', 15 ),
+				array( 'arpu', __( 'Monthly revenue per paying user', 'xpertmark' ), 'money', 10 ),
+				array( 'margin', __( 'Gross margin on that revenue', 'xpertmark' ), 'pct', 70 ),
+				array( 'active', __( 'Paying users still active after month 1', 'xpertmark' ), 'pct', 60 ),
+				array( 'churn', __( 'Monthly churn after that', 'xpertmark' ), 'pct', 8 ),
 			),
 		),
 		'utm-builder'     => array(

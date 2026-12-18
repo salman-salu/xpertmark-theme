@@ -130,6 +130,7 @@ function xpertmark_footer_nav() {
 			array( 'Max CPC & target CPA calculator', '/max-cpc-target-cpa-calculator/' ),
 			array( 'A/B test calculator', '/ab-test-significance-calculator/' ),
 			array( 'UTM builder', '/utm-builder/' ),
+			array( 'App CAC & payback calculator', '/app-cac-payback-calculator/' ),
 		),
 		'Company'   => array(
 			array( 'Results', '/#results' ),

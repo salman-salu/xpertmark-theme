@@ -19,7 +19,8 @@
 								{ label: 'Ad budget', value: 'ad-budget' },
 								{ label: 'Max CPC and target CPA', value: 'max-cpc' },
 								{ label: 'A/B test significance', value: 'ab-test' },
-								{ label: 'UTM builder', value: 'utm-builder' }
+								{ label: 'UTM builder', value: 'utm-builder' },
+								{ label: 'App CAC and payback', value: 'app-cac' }
 							],
 							onChange: function ( v ) { props.setAttributes( { tool: v } ); }
 						} ) ) ),

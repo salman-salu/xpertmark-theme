@@ -117,6 +117,41 @@
 				'Not significant yet. Keep the test running, and avoid calling it on fewer than about 100 conversions per version.';
 			return view( fmt( conf, 1 ) + '%', 'Confidence', rows, note, sig ? 'good' : '' );
 		},
+		'app-cac': function ( f, cur ) {
+			var cpi = num( f, 'cpi' ), s1 = num( f, 'signup' ) / 100, s2 = num( f, 'pay' ) / 100, arpu = num( f, 'arpu' ), gm = num( f, 'margin' ) / 100;
+			var keep = num( f, 'active' ) / 100, churn = num( f, 'churn' ) / 100;
+			if ( ! ( cpi > 0 && s1 > 0 && s2 > 0 ) ) { return incomplete(); }
+			s1 = Math.min( s1, 1 ); s2 = Math.min( s2, 1 );
+			var cac = cpi / ( s1 * s2 );
+			var rows = [
+				[ 'Cost per signup', money( cur, cpi / s1 ) ],
+				[ 'Paying users per 1,000 installs', fmt( 1000 * s1 * s2, 1 ) ],
+			];
+			if ( ! ( arpu > 0 && gm > 0 ) ) { return view( money( cur, cac ), 'Cost per paying user (CAC)', rows, 'Add monthly revenue and margin to see payback and lifetime value.', '' ); }
+			if ( ! ( keep >= 0 ) ) { keep = 1; }
+			if ( ! ( churn >= 0 ) ) { churn = 0; }
+			keep = Math.min( keep, 1 ); churn = Math.min( churn, 1 );
+			var gp = arpu * gm, cum = 0, payback = 0;
+			for ( var m = 1; m <= 36; m++ ) {
+				cum += gp * ( m === 1 ? 1 : keep * Math.pow( 1 - churn, m - 2 ) );
+				if ( ! payback && cum >= cac ) { payback = m; }
+			}
+			var ratio = cum / cac, maxCpi = ( cum / 3 ) * s1 * s2;
+			rows.push( [ 'Gross profit per paying user, month 1', money( cur, gp ) ] );
+			rows.push( [ 'Payback', payback ? payback + ( payback === 1 ? ' month' : ' months' ) : 'Not within 3 years' ] );
+			rows.push( [ '3-year gross profit per paying user (LTV)', money( cur, cum ) ] );
+			rows.push( [ 'LTV to CAC', fmt( ratio, 1 ) + ' : 1' ] );
+			rows.push( [ 'Highest CPI for a 3 : 1 LTV to CAC', money( cur, maxCpi ) ] );
+			var note, tone = '';
+			if ( ratio < 1 ) {
+				note = 'Each paying user costs more than they bring in over three years. Fix the funnel or the price before adding budget.' + auditLink; tone = 'bad';
+			} else if ( ratio >= 3 && payback && payback <= 12 ) {
+				note = 'Healthy: the cost comes back inside a year, with plenty left over. Room to scale, as long as the funnel holds when spend goes up.' + auditLink; tone = 'good';
+			} else {
+				note = 'Profitable on paper, but thin or slow to pay back. The biggest lever is usually the install-to-paying rate, not a cheaper install.' + auditLink;
+			}
+			return view( money( cur, cac ), 'Cost per paying user (CAC)', rows, note, tone );
+		},
 		'utm-builder': function ( f ) {
 			var url = str( f, 'url' );
 			if ( ! url ) { return incomplete( 'Add the page URL and at least source, medium and campaign.' ); }
