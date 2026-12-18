@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.13
+Version: 1.0.14
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -710,3 +710,16 @@ figure.xm-visual { margin: 0; }
 .xm-social__link { margin-top: 10px !important; font-size: 15px; font-weight: 600; }
 .xm-prose .xm-sources { font-size: 15px; line-height: 1.5; }
 @media (max-width: 600px) { .xm-statbox { flex-direction: column; align-items: flex-start; gap: 10px; } .xm-statbox__num { font-size: 38px; } }
+
+
+/* 1.0.14 SEO: footer navigation, linked service tags */
+.xm-footer__nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 32px 56px; }
+.xm-footer__col ul { list-style: none; margin: 0; padding: 0; }
+.xm-footer__col li { margin: 0 0 8px; font-size: 15px; }
+.xm-footer__col a { color: inherit; text-decoration: none; opacity: .82; }
+.xm-footer__col a:hover { opacity: 1; text-decoration: underline; }
+.xm-tag a { color: inherit; text-decoration: none; }
+.xm-tag a:hover { text-decoration: underline; }
+.xm-case__sep { margin: 0 8px; opacity: .5; }
+@media (max-width: 781px) { .xm-footer__nav { justify-content: flex-start; gap: 24px 40px; } }
+.xm-footer__col .xm-footer__heading { margin-bottom: 12px; }

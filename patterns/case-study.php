@@ -55,7 +55,7 @@
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"xm-case__link"} -->
-<p class="xm-case__link"><a href="https://cal.com/salmansaleem/30min">Get a plan like this for your brand →</a></p>
+<p class="xm-case__link"><a href="https://cal.com/salmansaleem/30min">Get a plan like this for your brand →</a> <span class="xm-case__sep" aria-hidden="true">·</span> <a href="/case-studies/">See all case studies →</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

@@ -38,11 +38,11 @@
 
 <!-- wp:group {"className":"xm-tags xm-push","layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group xm-tags xm-push"><!-- wp:paragraph {"className":"xm-tag"} -->
-<p class="xm-tag">Google Ads</p>
+<p class="xm-tag"><a href="/google-ads-management-ecommerce/">Google Ads</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"xm-tag"} -->
-<p class="xm-tag">Meta Ads</p>
+<p class="xm-tag"><a href="/meta-ads-ecommerce/">Meta Ads</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"xm-tag"} -->
@@ -54,11 +54,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"xm-tag"} -->
-<p class="xm-tag">LinkedIn</p>
+<p class="xm-tag"><a href="/b2b-google-linkedin-ads/">LinkedIn</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"xm-tag"} -->
-<p class="xm-tag">Apple Search Ads</p>
+<p class="xm-tag"><a href="/app-marketing-agency/">Apple Search Ads</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -86,11 +86,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"xm-tag"} -->
-<p class="xm-tag">Landing pages</p>
+<p class="xm-tag"><a href="/landing-page-audit-checklist/">Landing pages</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"xm-tag"} -->
-<p class="xm-tag">A/B testing</p>
+<p class="xm-tag"><a href="/ab-test-significance-calculator/">A/B testing</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -110,11 +110,11 @@
 
 <!-- wp:group {"className":"xm-tags xm-push","layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group xm-tags xm-push"><!-- wp:paragraph {"className":"xm-tag"} -->
-<p class="xm-tag">GA4 &amp; GTM</p>
+<p class="xm-tag"><a href="/conversion-tracking-audit/">GA4 &amp; GTM</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"xm-tag"} -->
-<p class="xm-tag">Conversions API</p>
+<p class="xm-tag"><a href="/conversion-tracking-audit/">Conversions API</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"xm-tag"} -->

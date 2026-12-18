@@ -483,3 +483,5 @@ function xpertmark_register_calculator() {
 	);
 }
 add_action( 'init', 'xpertmark_register_calculator' );
+
+require_once get_theme_file_path( 'inc/seo.php' );
