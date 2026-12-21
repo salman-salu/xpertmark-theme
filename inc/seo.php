@@ -119,6 +119,7 @@ function xpertmark_footer_nav() {
 			array( 'Google Ads for e-commerce', '/google-ads-management-ecommerce/' ),
 			array( 'Meta ads for e-commerce', '/meta-ads-ecommerce/' ),
 			array( 'App marketing', '/app-marketing-agency/' ),
+			array( 'AppsFlyer & Adjust (MMP) set-up', '/mmp-setup-and-audit/' ),
 			array( 'B2B Google & LinkedIn ads', '/b2b-google-linkedin-ads/' ),
 			array( 'Performance marketing agency London', '/performance-marketing-agency-london/' ),
 		),
@@ -133,6 +134,7 @@ function xpertmark_footer_nav() {
 			array( 'App CAC & payback calculator', '/app-cac-payback-calculator/' ),
 		),
 		'Company'   => array(
+			array( 'About Salman', '/about/' ),
 			array( 'Results', '/#results' ),
 			array( 'How it works', '/#how-it-works' ),
 			array( 'Pricing', '/#pricing' ),
