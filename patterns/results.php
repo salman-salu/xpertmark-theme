@@ -63,7 +63,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"xm-card__desc"} -->
-<p class="xm-card__desc">Fixed GA4 and Shopify tracking and split hero and growth products, driving 25% more purchases with less wasted spend.</p>
+<p class="xm-card__desc">Fixed GA4 and Shopify tracking and split hero and growth products, driving 27% more purchases with less wasted spend.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
