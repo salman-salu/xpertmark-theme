@@ -1,0 +1,10 @@
+# Serve templates as proper downloads
+<IfModule mod_mime.c>
+AddType application/vnd.openxmlformats-officedocument.spreadsheetml.sheet .xlsx
+AddType application/pdf .pdf
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.xlsx$">
+Header set Content-Disposition "attachment"
+</FilesMatch>
+</IfModule>
