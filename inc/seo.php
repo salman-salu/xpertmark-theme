@@ -134,7 +134,6 @@ function xpertmark_footer_nav() {
 			array( 'App CAC & payback calculator', '/app-cac-payback-calculator/' ),
 		),
 		'Company'   => array(
-			array( 'About Salman', '/about/' ),
 			array( 'Results', '/#results' ),
 			array( 'How it works', '/#how-it-works' ),
 			array( 'Pricing', '/#pricing' ),
