@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.18
+Version: 1.0.19
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -718,7 +718,7 @@ figure.xm-visual { margin: 0; }
 .xm-case__sep { margin: 0 8px; opacity: .5; }
 
 
-/* 1.0.18 Footer: brand column + three link columns on one grid, on every template */
+/* 1.0.18 Footer: brand column + three link columns on one grid, on every template (stacks at 1100px) */
 .xm-footer__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 40px 48px; align-items: start; }
 .wp-block-group.xm-footer__top > * { margin-block-start: 0 !important; }
 .wp-block-group.xm-footer__about > * + * { margin-block-start: 12px; }
@@ -730,7 +730,7 @@ figure.xm-visual { margin: 0; }
 .xm-footer__nav li { line-height: 1.4; }
 .xm-footer__nav li + li { margin-top: 11px; }
 .xm-footer .xm-footer__legal { margin-top: 48px !important; padding-top: 24px; border-top: 1px solid var(--wp--preset--color--line); }
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
 	.xm-footer__top { grid-template-columns: minmax(0, 1fr); }
 	.xm-footer__tagline { max-width: none; }
 }
