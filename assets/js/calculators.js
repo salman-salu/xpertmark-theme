@@ -152,6 +152,59 @@
 			}
 			return view( money( cur, cac ), 'Cost per paying user (CAC)', rows, note, tone );
 		},
+		'network-quality': function ( f, cur ) {
+			var spend = num( f, 'spend' ), ins = num( f, 'installs' ), loy = num( f, 'loyal' ), act = num( f, 'actions' );
+			var oi = num( f, 'oinstalls' ), ol = num( f, 'oloyal' ), oa = num( f, 'oactions' );
+			if ( ! ( ins > 0 ) ) { return incomplete( 'Add the network\'s installs, and its loyal users or key actions.' ); }
+			var lr = loy >= 0 ? loy / ins : NaN, ar = act >= 0 ? act / ins : NaN;
+			var olr = oi > 0 && ol >= 0 ? ol / oi : NaN, oar = oi > 0 && oa >= 0 ? oa / oi : NaN;
+			var rows = [];
+			if ( spend > 0 ) { rows.push( [ 'Cost per install', money( cur, spend / ins ) ] ); }
+			if ( isFinite( lr ) ) { rows.push( [ 'Loyal-user rate', fmt( lr * 100, 1 ) + '%' + ( isFinite( olr ) ? ' (organic ' + fmt( olr * 100, 1 ) + '%)' : '' ) ] ); }
+			if ( isFinite( ar ) ) { rows.push( [ 'Key action rate', fmt( ar * 100, 1 ) + '%' + ( isFinite( oar ) ? ' (organic ' + fmt( oar * 100, 1 ) + '%)' : '' ) ] ); }
+			if ( spend > 0 && loy > 0 && act >= 0 ) { rows.push( [ 'Cost per loyal user', money( cur, spend / loy ) ] ); }
+			var big = '–', label = 'Cost per key action';
+			if ( spend > 0 && act > 0 ) { big = money( cur, spend / act ); }
+			else if ( spend > 0 && act === 0 ) { big = 'No key actions'; }
+			else if ( spend > 0 && loy > 0 ) { label = 'Cost per loyal user'; big = money( cur, spend / loy ); }
+			else if ( isFinite( ar ) ) { label = 'Key action rate'; big = fmt( ar * 100, 1 ) + '%'; }
+			else { label = 'Loyal-user rate'; big = isFinite( lr ) ? fmt( lr * 100, 1 ) + '%' : '–'; }
+			var idx = isFinite( ar ) && oar > 0 ? ar / oar : ( isFinite( lr ) && olr > 0 ? lr / olr : NaN );
+			if ( isFinite( idx ) ) { rows.push( [ 'Quality vs organic', fmt( idx * 100, 0 ) + '% of organic' ] ); }
+			var note = '', tone = '';
+			if ( ! isFinite( idx ) ) {
+				note = 'Add your organic numbers for the same period to compare the network with users who found you on their own.';
+			} else if ( idx < 0.25 ) {
+				note = 'Users from this network do the key action at less than a quarter of the organic rate. That usually means low-intent or incentivised traffic, or fraud. Check click-to-install times and placements before spending more.' + auditLink; tone = 'bad';
+			} else if ( idx < 0.6 ) {
+				note = 'Weaker than organic, which is normal for paid traffic, but worth judging on cost per key action rather than cost per install.';
+			} else {
+				note = 'Users from this network behave close to organic users. If the cost per key action works for you, it\'s a candidate for more budget.'; tone = 'good';
+			}
+			return view( big, label, rows, note, tone );
+		},
+		'creative-test': function ( f, cur ) {
+			var cpa = num( f, 'cpa' ), c = num( f, 'concepts' ), v = num( f, 'variants' ), m = num( f, 'mult' ), d = num( f, 'days' ), b = num( f, 'budget' );
+			if ( ! ( cpa > 0 && c > 0 ) ) { return incomplete(); }
+			if ( ! ( v > 0 ) ) { v = 1; }
+			if ( ! ( m > 0 ) ) { m = 1.5; }
+			var ads = Math.round( c * v ), per = cpa * m, total = ads * per;
+			var rows = [
+				[ 'Ads in the test', fmt( ads, 0 ) ],
+				[ 'Spend per ad before judging it', money( cur, per ) ],
+				[ 'Spend to see about 3 results per ad', money( cur, ads * cpa * 3, 0 ) ],
+			];
+			if ( d > 0 ) { rows.push( [ 'Daily test budget', money( cur, total / d, 0 ) ] ); }
+			var share = b > 0 ? total / b : NaN;
+			if ( isFinite( share ) ) { rows.push( [ 'Share of monthly budget', fmt( share * 100, 0 ) + '%' ] ); }
+			var note = 'An ad that spends ' + fmt( m, 1 ) + 'x your target cost with no result gets switched off. Winners need more spend than this to prove themselves, so plan for the "3 results per ad" figure before you scale one.', tone = '';
+			if ( isFinite( share ) && share > 0.3 ) {
+				note = 'This test would take more than 30% of your monthly budget. Test fewer concepts or fewer versions, so each ad gets a fair chance and the rest of the budget can keep running what works.' + auditLink; tone = 'bad';
+			} else if ( isFinite( share ) && share <= 0.2 ) {
+				tone = 'good';
+			}
+			return view( money( cur, total, 0 ), 'Test budget', rows, note, tone );
+		},
 		'utm-builder': function ( f ) {
 			var url = str( f, 'url' );
 			if ( ! url ) { return incomplete( 'Add the page URL and at least source, medium and campaign.' ); }

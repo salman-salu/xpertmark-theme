@@ -380,7 +380,7 @@ add_action( 'init', 'xpertmark_register_hero_visual' );
 
 /**
  * Free tools: block xpertmark/calculator, attribute "tool"
- * (break-even-roas | ad-budget | max-cpc | ab-test | utm-builder | app-cac).
+ * (break-even-roas | ad-budget | max-cpc | ab-test | utm-builder | app-cac | network-quality | creative-test).
  * Fields are rendered server-side; assets/js/calculators.js does the maths in the browser.
  */
 function xpertmark_calculator_tools() {
@@ -434,6 +434,29 @@ function xpertmark_calculator_tools() {
 				array( 'margin', __( 'Gross margin on that revenue', 'xpertmark' ), 'pct', 70 ),
 				array( 'active', __( 'Paying users still active after month 1', 'xpertmark' ), 'pct', 60 ),
 				array( 'churn', __( 'Monthly churn after that', 'xpertmark' ), 'pct', 8 ),
+			),
+		),
+		'network-quality' => array(
+			'title'  => __( 'Ad network quality calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'spend', __( 'Spend on the network', 'xpertmark' ), 'money', 5000 ),
+				array( 'installs', __( 'Installs from the network', 'xpertmark' ), 'num', 4000 ),
+				array( 'loyal', __( 'Loyal users from the network (as your MMP counts them)', 'xpertmark' ), 'num', 1200 ),
+				array( 'actions', __( 'Users from the network who completed your key action', 'xpertmark' ), 'num', 120 ),
+				array( 'oinstalls', __( 'Organic installs, same period', 'xpertmark' ), 'num', 20000 ),
+				array( 'oloyal', __( 'Organic loyal users', 'xpertmark' ), 'num', 13000 ),
+				array( 'oactions', __( 'Organic users who completed the key action', 'xpertmark' ), 'num', 8000 ),
+			),
+		),
+		'creative-test'   => array(
+			'title'  => __( 'Creative testing budget calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'cpa', __( 'Target cost per result (purchase, lead or sign-up)', 'xpertmark' ), 'money', 30 ),
+				array( 'concepts', __( 'New concepts to test', 'xpertmark' ), 'num', 6 ),
+				array( 'variants', __( 'Versions of each concept (hooks or formats)', 'xpertmark' ), 'num', 2 ),
+				array( 'mult', __( 'Spend per ad before you judge it, as a multiple of target cost', 'xpertmark' ), 'x', 1.5 ),
+				array( 'days', __( 'Days to run the test', 'xpertmark' ), 'num', 7 ),
+				array( 'budget', __( 'Monthly ad budget (optional)', 'xpertmark' ), 'money', 6000 ),
 			),
 		),
 		'utm-builder'     => array(

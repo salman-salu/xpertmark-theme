@@ -5,7 +5,7 @@
 		title: 'Free tool calculator',
 		category: 'widgets',
 		icon: 'calculator',
-		description: 'XpertMark calculators: break-even ROAS, ad budget, max CPC, A/B test, UTM builder.',
+		description: 'XpertMark calculators: break-even ROAS, ad budget, max CPC, A/B test, UTM builder, app CAC, network quality, creative testing.',
 		attributes: { tool: { type: 'string', default: 'break-even-roas' } },
 		edit: function ( props ) {
 			return el( 'div', blockEditor.useBlockProps(),
@@ -20,7 +20,9 @@
 								{ label: 'Max CPC and target CPA', value: 'max-cpc' },
 								{ label: 'A/B test significance', value: 'ab-test' },
 								{ label: 'UTM builder', value: 'utm-builder' },
-								{ label: 'App CAC and payback', value: 'app-cac' }
+								{ label: 'App CAC and payback', value: 'app-cac' },
+								{ label: 'Ad network quality', value: 'network-quality' },
+								{ label: 'Creative testing budget', value: 'creative-test' }
 							],
 							onChange: function ( v ) { props.setAttributes( { tool: v } ); }
 						} ) ) ),
