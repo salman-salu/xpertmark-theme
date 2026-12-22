@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.42
+Version: 1.0.43
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -350,6 +350,7 @@ main.xm-article + .xm-section { padding-top: 72px; }
 .xm-prose .wp-block-image { margin-block: 2em; }
 .xm-prose .wp-block-image img { display: block; width: 100%; height: auto; border-radius: 14px; }
 .xm-prose .wp-block-image figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; text-align: center; color: var(--wp--preset--color--muted); }
+.xm-prose figure.wp-block-image.xm-dash { background: none; color: inherit; border-radius: 0; padding: 0; display: block; font-size: inherit; gap: 0; }
 .xm-prose .wp-block-image.xm-dash img { border: 1px solid rgba(0,0,0,.08); box-shadow: 0 10px 30px -18px rgba(0,0,0,.35); background: #EEF0EA; }
 .xm-prose .wp-block-image.xm-dash a { display: block; cursor: zoom-in; }
 @media (min-width: 1100px) { .xm-prose .wp-block-image.xm-dash { margin-inline: -60px; } }
