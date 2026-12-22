@@ -205,6 +205,35 @@
 			}
 			return view( money( cur, total, 0 ), 'Test budget', rows, note, tone );
 		},
+		'ads-roi': function ( f, cur ) {
+			var spend = num( f, 'spend' ), cpc = num( f, 'cpc' ), cr = num( f, 'cr' ) / 100, qual = num( f, 'qual' ) / 100, close = num( f, 'close' ) / 100;
+			var value = num( f, 'value' ), margin = num( f, 'margin' ) / 100, fee = num( f, 'fee' ) || 0;
+			if ( ! ( spend > 0 && cpc > 0 && cr > 0 && qual > 0 && close > 0 && value > 0 && margin > 0 ) ) { return incomplete(); }
+			function run( sp, c, r ) {
+				var clicks = sp / c, leads = clicks * r, sales = leads * qual * close, rev = sales * value;
+				return { clicks: clicks, leads: leads, sales: sales, rev: rev, profit: rev * margin - sp - fee };
+			}
+			var a = run( spend, cpc, cr ), b = run( spend * 2, cpc * 1.15, cr * 0.9 );
+			var cps = a.sales > 0 ? ( spend + fee ) / a.sales : NaN, be = value * margin;
+			var rows = [
+				[ 'Clicks', fmt( a.clicks, 0 ) ],
+				[ 'Leads', fmt( a.leads, 0 ) + ' at ' + money( cur, spend / a.leads ) + ' each' ],
+				[ 'New customers', fmt( a.sales, 1 ) ],
+				[ 'Revenue', money( cur, a.rev, 0 ) ],
+				[ 'Return on ad spend (ROAS)', fmt( a.rev / spend, 2 ) + 'x' ],
+				[ 'Cost per customer, incl. management', money( cur, cps, 0 ) ],
+				[ 'Break-even cost per customer', money( cur, be, 0 ) ],
+				[ 'Return on total cost (ROI)', fmt( a.profit / ( spend + fee ) * 100, 0 ) + '%' ],
+				[ 'At double the budget*', money( cur, b.profit, 0 ) + ' profit' ],
+			];
+			var note, tone;
+			if ( a.profit < 0 ) {
+				note = 'At these numbers the ads <strong>lose money</strong>: each customer costs ' + money( cur, cps, 0 ) + ' and you can afford ' + money( cur, be, 0 ) + '. A better lead-to-customer rate often fixes this faster than cheaper clicks.' + auditLink; tone = 'bad';
+			} else {
+				note = 'Profitable at this budget. *The double-budget line assumes clicks cost 15% more and convert 10% less, which is typical as you buy less relevant traffic: profit rarely doubles when spend does.'; tone = 'good';
+			}
+			return view( money( cur, a.profit, 0 ), 'Monthly profit after ads and management', rows, note, tone );
+		},
 		'utm-builder': function ( f ) {
 			var url = str( f, 'url' );
 			if ( ! url ) { return incomplete( 'Add the page URL and at least source, medium and campaign.' ); }

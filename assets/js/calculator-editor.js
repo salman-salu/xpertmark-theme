@@ -22,7 +22,8 @@
 								{ label: 'UTM builder', value: 'utm-builder' },
 								{ label: 'App CAC and payback', value: 'app-cac' },
 								{ label: 'Ad network quality', value: 'network-quality' },
-								{ label: 'Creative testing budget', value: 'creative-test' }
+								{ label: 'Creative testing budget', value: 'creative-test' },
+								{ label: 'Google Ads ROI', value: 'ads-roi' }
 							],
 							onChange: function ( v ) { props.setAttributes( { tool: v } ); }
 						} ) ) ),

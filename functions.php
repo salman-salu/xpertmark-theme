@@ -459,6 +459,19 @@ function xpertmark_calculator_tools() {
 				array( 'budget', __( 'Monthly ad budget (optional)', 'xpertmark' ), 'money', 6000 ),
 			),
 		),
+		'ads-roi'         => array(
+			'title'  => __( 'Google Ads ROI calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'spend', __( 'Monthly Google Ads spend', 'xpertmark' ), 'money', 5000 ),
+				array( 'cpc', __( 'Average cost per click', 'xpertmark' ), 'money', 3 ),
+				array( 'cr', __( 'Clicks that become leads (forms or calls)', 'xpertmark' ), 'pct', 5 ),
+				array( 'qual', __( 'Leads that are qualified', 'xpertmark' ), 'pct', 50 ),
+				array( 'close', __( 'Qualified leads that become customers', 'xpertmark' ), 'pct', 25 ),
+				array( 'value', __( 'Revenue per new customer', 'xpertmark' ), 'money', 2500 ),
+				array( 'margin', __( 'Gross margin on that revenue', 'xpertmark' ), 'pct', 50 ),
+				array( 'fee', __( 'Monthly management cost (agency fee or in-house time)', 'xpertmark' ), 'money', 1000 ),
+			),
+		),
 		'utm-builder'     => array(
 			'title'  => __( 'UTM builder', 'xpertmark' ),
 			'fields' => array(
