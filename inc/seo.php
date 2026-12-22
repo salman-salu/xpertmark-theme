@@ -122,6 +122,7 @@ function xpertmark_footer_nav() {
 			array( 'AppsFlyer & Adjust (MMP) set-up', '/mmp-setup-and-audit/' ),
 			array( 'B2B Google & LinkedIn ads', '/b2b-google-linkedin-ads/' ),
 			array( 'Performance marketing agency London', '/performance-marketing-agency-london/' ),
+			array( 'Performance marketing for US brands', '/performance-marketing-agency-usa/' ),
 		),
 		'Resources' => array(
 			array( 'Blog', '/blog/' ),
