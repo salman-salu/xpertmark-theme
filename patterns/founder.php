@@ -34,7 +34,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"xm-muted"} -->
-<p class="xm-muted">Before XpertMark, Salman led paid media and growth at GroupM, Rapyd Cloud, Cloudways and Famous Wolf for brands across the UK, US, Australia, the Middle East and South Asia. His campaigns won two national awards for clients, Best Instagram Campaign and Best Digital Startup, and one of his GroupM case studies ranked 2nd globally.</p>
+<p class="xm-muted">Before XpertMark, Salman led paid media and growth at GroupM, Rapyd Cloud and Cloudways for brands across the UK, US, Australia, the Middle East and South Asia. His campaigns won two national awards for clients, Best Instagram Campaign and Best Digital Startup, and one of his GroupM case studies ranked 2nd globally.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"xm-tags","layout":{"type":"flex","flexWrap":"wrap"}} -->

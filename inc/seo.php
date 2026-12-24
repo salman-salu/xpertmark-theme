@@ -123,6 +123,8 @@ function xpertmark_footer_nav() {
 			array( 'B2B Google & LinkedIn ads', '/b2b-google-linkedin-ads/' ),
 			array( 'Performance marketing agency London', '/performance-marketing-agency-london/' ),
 			array( 'Performance marketing for US brands', '/performance-marketing-agency-usa/' ),
+			array( 'SaaS marketing', '/saas-marketing-agency/' ),
+			array( 'WordPress website management', '/wordpress-website-management/' ),
 		),
 		'Resources' => array(
 			array( 'Blog', '/blog/' ),
@@ -133,6 +135,9 @@ function xpertmark_footer_nav() {
 			array( 'A/B test calculator', '/ab-test-significance-calculator/' ),
 			array( 'UTM builder', '/utm-builder/' ),
 			array( 'App CAC & payback calculator', '/app-cac-payback-calculator/' ),
+			array( 'Google Ads ROI calculator', '/google-ads-roi-calculator/' ),
+			array( 'Ad network quality calculator', '/ad-network-quality-calculator/' ),
+			array( 'Creative testing budget calculator', '/creative-testing-budget-calculator/' ),
 		),
 		'Company'   => array(
 			array( 'About Salman', '/about/' ),
