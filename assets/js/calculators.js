@@ -234,6 +234,98 @@
 			}
 			return view( money( cur, a.profit, 0 ), 'Monthly profit after ads and management', rows, note, tone );
 		},
+		'bundle-price': function ( f, cur ) {
+			var p = num( f, 'price' ), c = num( f, 'cost' ) || 0, s = num( f, 'ship' ) || 0, x = num( f, 'extra' ) || 0;
+			var fee = ( num( f, 'fees' ) || 0 ) / 100, n = Math.round( num( f, 'size' ) ), d = ( num( f, 'disc' ) || 0 ) / 100;
+			if ( ! ( p > 0 && n >= 2 ) ) { return incomplete( 'Add a unit price and a bundle of at least 2 units.' ); }
+			var single = p - c - s - p * fee;
+			var bp = n * p * ( 1 - d ), bfee = bp * fee, bship = s + ( n - 1 ) * x;
+			var bundle = bp - n * c - bship - bfee;
+			var perUnit = bundle / n;
+			var dFree = 1 - ( n * single + n * c + s + ( n - 1 ) * x ) / ( n * p * ( 1 - fee ) );
+			var dMax = 1 - ( n * c + s + ( n - 1 ) * x ) / ( n * p * ( 1 - fee ) );
+			var rows = [
+				[ 'Bundle price', money( cur, bp ) + ' (' + money( cur, bp / n ) + ' a unit)' ],
+				[ 'Customer saves', money( cur, n * p - bp ) ],
+				[ 'Profit before ads, one-unit order', money( cur, single ) ],
+				[ 'Profit before ads, bundle order', money( cur, bundle ) ],
+				[ 'Profit per unit in the bundle', money( cur, perUnit ) + ' vs ' + money( cur, single ) + ' sold singly' ],
+				[ 'Discount paid for by shared fulfilment', fmt( Math.max( 0, dFree ) * 100, 1 ) + '%' ],
+				[ 'Discount at which the bundle makes nothing', fmt( dMax * 100, 1 ) + '%' ]
+			];
+			if ( bundle > 0 ) {
+				rows.push( [ 'Break-even ROAS on bundle orders', fmt( bp / bundle, 2 ) + 'x' ] );
+				rows.push( [ 'Most you can pay to win a bundle order', money( cur, bundle ) ] );
+			}
+			var note, tone;
+			if ( bundle <= 0 ) {
+				note = 'At this discount the bundle <strong>loses money</strong> before any ad spend. Cut the discount or add a cheaper item to the bundle.'; tone = 'bad';
+			} else if ( d > Math.max( 0, dFree ) ) {
+				note = 'The bundle makes ' + money( cur, bundle ) + ' an order, more than a single order (' + money( cur, single ) + '), but less per unit. That only pays if the bundle wins customers or order value you would not otherwise get, so test it against the single offer.'; tone = '';
+			} else {
+				note = 'Shared delivery and handling cover this discount, so each unit in the bundle earns at least as much as a single sale. A safe offer to lead with in ads.'; tone = 'good';
+			}
+			return view( money( cur, bundle ), 'Profit per bundle order, before ads', rows, note, tone );
+		},
+		'amazon-acos': function ( f, cur ) {
+			var p = num( f, 'price' ), c = num( f, 'cost' ) || 0, ref = ( num( f, 'ref' ) || 0 ) / 100, fba = num( f, 'fba' ) || 0, o = num( f, 'other' ) || 0;
+			var m = ( num( f, 'margin' ) || 0 ) / 100, spend = num( f, 'spend' ), ads = num( f, 'adsales' ), tot = num( f, 'total' );
+			if ( ! ( p > 0 ) ) { return incomplete( 'Add a selling price and your costs.' ); }
+			var profit = p - c - p * ref - fba - o, be = profit / p, tgt = be - m;
+			var rows = [
+				[ 'Profit per unit before ads', money( cur, profit ) ],
+				[ 'Margin before ads', fmt( be * 100, 1 ) + '%' ],
+				[ 'Target ACoS (keeps ' + fmt( m * 100, 0 ) + '% margin)', tgt > 0 ? fmt( tgt * 100, 1 ) + '%' : 'not possible at this margin' ]
+			];
+			if ( be > 0 ) { rows.push( [ 'Break-even ROAS on Amazon', fmt( 1 / be, 2 ) + 'x' ] ); }
+			var acos = NaN, tacos = NaN, net = NaN;
+			if ( spend > 0 && ads > 0 ) { acos = spend / ads; rows.push( [ 'Your ACoS', fmt( acos * 100, 1 ) + '%' ] ); }
+			if ( spend > 0 && tot > 0 ) {
+				tacos = spend / tot; net = tot * be - spend;
+				rows.push( [ 'Your TACoS', fmt( tacos * 100, 1 ) + '%' ] );
+				if ( ads > 0 ) { rows.push( [ 'Share of sales credited to ads', fmt( ads / tot * 100, 0 ) + '%' ] ); }
+				rows.push( [ 'Profit after ads (estimate, all sales)', money( cur, net, 0 ) + ' (' + fmt( net / tot * 100, 1 ) + '%)' ] );
+			}
+			var note, tone;
+			if ( profit <= 0 ) {
+				note = 'The product <strong>loses money before advertising</strong>. Fix price, cost or fees before running ads.'; tone = 'bad';
+			} else if ( isFinite( acos ) && acos > be ) {
+				note = 'Ads lose money on the sales they are credited with (ACoS above ' + fmt( be * 100, 1 ) + '%). That can be right during a launch, but only if TACoS is falling as organic sales grow. If it is not, cut bids on the search terms that spend without converting.' + auditLink; tone = 'bad';
+			} else if ( isFinite( tacos ) && net < 0 ) {
+				note = 'Ad-credited sales cover their cost, but ad spend is too high for the whole business to make money. Bring TACoS below your margin before ads.'; tone = 'bad';
+			} else if ( isFinite( acos ) && tgt > 0 && acos > tgt ) {
+				note = 'Profitable, but above your target ACoS of ' + fmt( tgt * 100, 1 ) + '%. Move budget towards exact-match terms and placements that convert best.'; tone = '';
+			} else {
+				note = 'Your break-even ACoS is ' + fmt( be * 100, 1 ) + '%. Bid towards a target ACoS of ' + ( tgt > 0 ? fmt( tgt * 100, 1 ) + '%' : 'below break-even' ) + ' and judge growth on TACoS.'; tone = 'good';
+			}
+			return view( fmt( be * 100, 1 ) + '%', 'Break-even ACoS', rows, note, tone );
+		},
+		'roas-lag': function ( f, cur ) {
+			var t = num( f, 'target' ), r1 = num( f, 'r1' ), r7 = num( f, 'r7' ), rec = num( f, 'recent' ), spend = num( f, 'spend' );
+			if ( ! ( r1 > 0 && r7 > 0 ) ) { return incomplete( 'Add the 1-day click and 7-day click ROAS for a period that ended at least 8 days ago.' ); }
+			var mult = r7 / r1;
+			var rows = [ [ 'Lag multiplier (7-day ÷ 1-day click)', fmt( mult, 2 ) + 'x' ] ];
+			if ( t > 0 ) { rows.push( [ 'Early-read target on 1-day click', fmt( t / mult, 2 ) + 'x' ] ); }
+			var proj = NaN;
+			if ( rec > 0 ) {
+				proj = rec * mult;
+				rows.push( [ 'Expected 7-day click ROAS once late sales arrive', fmt( proj, 2 ) + 'x' ] );
+				if ( spend > 0 ) { rows.push( [ 'Expected revenue from this spend', money( cur, spend * proj, 0 ) ] ); }
+			}
+			var note, tone;
+			if ( mult < 1 ) {
+				note = 'The 7-day click figure is lower than the 1-day click figure, which should not happen. Check that both cover exactly the same dates and campaigns.'; tone = 'bad';
+			} else if ( ! ( rec > 0 ) || ! ( t > 0 ) ) {
+				note = 'Purchases from people who clicked in the last week are still on their way, so a new ad or a budget increase looks worse at first than it will end up. In the first few days, judge it on 1-day click ROAS against the early-read target.'; tone = '';
+			} else if ( proj >= t ) {
+				note = 'On track. Once the late purchases come in, this should reach your target. Leave it running.'; tone = 'good';
+			} else if ( proj >= t * 0.8 ) {
+				note = 'Slightly under target once the lag is allowed for. Give it another two or three days before changing budget.'; tone = '';
+			} else {
+				note = 'Even allowing for late sales, this period is well under target. Check creative, offer and landing page before adding budget.' + auditLink; tone = 'bad';
+			}
+			return view( fmt( mult, 2 ) + 'x', 'Lag multiplier', rows, note, tone );
+		},
 		'poas': function ( f, cur ) {
 			var spend = num( f, 'spend' ), rev = num( f, 'revenue' ), orders = num( f, 'orders' ) || 0, cogs = ( num( f, 'cogs' ) || 0 ) / 100;
 			var ship = num( f, 'ship' ) || 0, fees = ( num( f, 'fees' ) || 0 ) / 100, ret = ( num( f, 'returns' ) || 0 ) / 100, target = num( f, 'target' );

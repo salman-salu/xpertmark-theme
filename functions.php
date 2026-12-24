@@ -476,6 +476,42 @@ function xpertmark_calculator_tools() {
 				array( 'fee', __( 'Monthly management cost (agency fee or in-house time)', 'xpertmark' ), 'money', 1000 ),
 			),
 		),
+		'bundle-price'    => array(
+			'title'  => __( 'Bundle pricing calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'price', __( 'Price of one unit', 'xpertmark' ), 'money', 30 ),
+				array( 'cost', __( 'Product cost per unit (landed)', 'xpertmark' ), 'money', 9 ),
+				array( 'ship', __( 'Pick, pack and delivery for a one-unit order', 'xpertmark' ), 'money', 5 ),
+				array( 'extra', __( 'Extra fulfilment cost per additional unit', 'xpertmark' ), 'money', 1 ),
+				array( 'fees', __( 'Payment fees, as a share of the order', 'xpertmark' ), 'pct', 2 ),
+				array( 'size', __( 'Units in the bundle', 'xpertmark' ), 'num', 3 ),
+				array( 'disc', __( 'Bundle discount', 'xpertmark' ), 'pct', 15 ),
+			),
+		),
+		'amazon-acos'     => array(
+			'title'  => __( 'Amazon ACoS and TACoS calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'price', __( 'Selling price', 'xpertmark' ), 'money', 25 ),
+				array( 'cost', __( 'Product cost per unit (landed)', 'xpertmark' ), 'money', 6 ),
+				array( 'ref', __( 'Referral fee', 'xpertmark' ), 'pct', 15 ),
+				array( 'fba', __( 'FBA fulfilment fee per unit', 'xpertmark' ), 'money', 3.6 ),
+				array( 'other', __( 'Other costs per unit (storage, returns, prep)', 'xpertmark' ), 'money', 0.8 ),
+				array( 'margin', __( 'Profit margin you want after ads', 'xpertmark' ), 'pct', 10 ),
+				array( 'spend', __( 'Ad spend (last 30 days)', 'xpertmark' ), 'money', 2400 ),
+				array( 'adsales', __( 'Sales credited to ads (last 30 days)', 'xpertmark' ), 'money', 8000 ),
+				array( 'total', __( 'Total sales, ads and organic (last 30 days)', 'xpertmark' ), 'money', 30000 ),
+			),
+		),
+		'roas-lag'        => array(
+			'title'  => __( 'Meta ROAS lag calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'target', __( 'Target ROAS (7-day click)', 'xpertmark' ), 'x', 2.5 ),
+				array( 'r1', __( 'Last month (or another finished period): ROAS on 1-day click', 'xpertmark' ), 'x', 1.6 ),
+				array( 'r7', __( 'The same period: ROAS on 7-day click', 'xpertmark' ), 'x', 2.2 ),
+				array( 'recent', __( 'New ad, test or budget change so far: ROAS on 1-day click', 'xpertmark' ), 'x', 1.7 ),
+				array( 'spend', __( 'Spend on it so far (optional)', 'xpertmark' ), 'money', 1000 ),
+			),
+		),
 		'poas'            => array(
 			'title'  => __( 'POAS calculator', 'xpertmark' ),
 			'fields' => array(
