@@ -27,7 +27,8 @@
 								{ label: 'POAS', value: 'poas' },
 								{ label: 'Bundle pricing', value: 'bundle-price' },
 								{ label: 'Amazon ACoS and TACoS', value: 'amazon-acos' },
-								{ label: 'Meta ROAS lag', value: 'roas-lag' }
+								{ label: 'Meta ROAS lag', value: 'roas-lag' },
+								{ label: 'Reorder point', value: 'reorder-point' }
 							],
 							onChange: function ( v ) { props.setAttributes( { tool: v } ); }
 						} ) ) ),

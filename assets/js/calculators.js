@@ -326,6 +326,48 @@
 			}
 			return view( fmt( mult, 2 ) + 'x', 'Lag multiplier', rows, note, tone );
 		},
+		'reorder-point': function ( f, cur ) {
+			var d = num( f, 'daily' ), lead = num( f, 'lead' ) || 0, safe = num( f, 'safety' ) || 0, stock = num( f, 'stock' );
+			var az = num( f, 'amazon' ), cover = num( f, 'cover' ) || 0, cost = num( f, 'cost' );
+			if ( ! ( d > 0 ) || ! ( lead > 0 ) ) { return incomplete( 'Add your daily sales and lead time.' ); }
+			var rop = d * ( lead + safe ), safety = d * safe, qty = d * cover;
+			var rows = [ [ 'Safety stock', fmt( safety, 0 ) + ' units' ] ];
+			var doc = NaN, until = NaN;
+			if ( stock >= 0 ) {
+				doc = stock / d; until = ( stock - rop ) / d;
+				rows.push( [ 'Days of cover now', fmt( doc, 0 ) + ' days' ] );
+				rows.push( [ 'Reorder in', until > 0 ? 'about ' + fmt( Math.floor( until ), 0 ) + ' days' : 'now (' + fmt( rop - stock, 0 ) + ' units below the reorder point)' ] );
+			}
+			if ( qty > 0 ) {
+				rows.push( [ 'Order size to cover ' + fmt( cover, 0 ) + ' days', fmt( qty, 0 ) + ' units' ] );
+				if ( cost > 0 ) { rows.push( [ 'Cash needed for that order', money( cur, qty * cost, 0 ) ] ); }
+			}
+			var azDays = NaN;
+			if ( az >= 0 && f.elements.amazon && String( f.elements.amazon.value ).trim() !== '' ) {
+				azDays = az / d;
+				rows.push( [ 'Days of supply at Amazon', fmt( azDays, 0 ) + ' days' ] );
+			}
+			var note, tone;
+			if ( ! ( stock >= 0 ) ) {
+				note = 'Add the units you have now to see when to reorder.'; tone = '';
+			} else if ( stock < d * lead ) {
+				note = 'You are likely to <strong>run out before a new order arrives</strong>: current stock covers ' + fmt( doc, 0 ) + ' days against a ' + fmt( lead, 0 ) + '-day lead time. Order now, consider sending part by air, and avoid pushing ads hard on this product until stock is secure.'; tone = 'bad';
+			} else if ( until <= 0 ) {
+				note = 'Stock is at or below the reorder point. <strong>Place the next order now</strong> so it arrives before your safety stock runs out.'; tone = 'bad';
+			} else if ( until <= 14 ) {
+				note = 'Reorder within about ' + fmt( Math.floor( until ), 0 ) + ' days. Get quotes and confirm production slots now.'; tone = '';
+			} else {
+				note = 'No order needed yet. Check again weekly: if sales speed up, the reorder date comes forward.'; tone = 'good';
+			}
+			if ( isFinite( azDays ) && azDays < 28 ) {
+				note += ' Stock at Amazon covers under 28 days, the level below which Amazon can charge the low-inventory-level fee. Send more in from inbound or upstream stock.';
+				if ( tone === 'good' ) { tone = ''; }
+			}
+			if ( isFinite( doc ) && doc > 180 ) {
+				note += ' You hold more than six months of stock. From February 2027, Amazon\'s storage rate rises with the age of stock, so plan to sell it through.';
+			}
+			return view( fmt( rop, 0 ) + ' units', 'Reorder point', rows, note, tone );
+		},
 		'poas': function ( f, cur ) {
 			var spend = num( f, 'spend' ), rev = num( f, 'revenue' ), orders = num( f, 'orders' ) || 0, cogs = ( num( f, 'cogs' ) || 0 ) / 100;
 			var ship = num( f, 'ship' ) || 0, fees = ( num( f, 'fees' ) || 0 ) / 100, ret = ( num( f, 'returns' ) || 0 ) / 100, target = num( f, 'target' );

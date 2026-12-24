@@ -512,6 +512,18 @@ function xpertmark_calculator_tools() {
 				array( 'spend', __( 'Spend on it so far (optional)', 'xpertmark' ), 'money', 1000 ),
 			),
 		),
+		'reorder-point'   => array(
+			'title'  => __( 'Reorder point calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'daily', __( 'Average units sold per day (last 30 in-stock days)', 'xpertmark' ), 'num', 12 ),
+				array( 'lead', __( 'Lead time in days: from placing the order to units available to buy', 'xpertmark' ), 'num', 45 ),
+				array( 'safety', __( 'Safety stock, in days of sales', 'xpertmark' ), 'num', 14 ),
+				array( 'stock', __( 'Units you have now, including inbound', 'xpertmark' ), 'num', 900 ),
+				array( 'amazon', __( 'Of which available at Amazon (optional)', 'xpertmark' ), 'num', 400 ),
+				array( 'cover', __( 'Days each order should cover', 'xpertmark' ), 'num', 60 ),
+				array( 'cost', __( 'Landed cost per unit (optional)', 'xpertmark' ), 'money', 6.5 ),
+			),
+		),
 		'poas'            => array(
 			'title'  => __( 'POAS calculator', 'xpertmark' ),
 			'fields' => array(
