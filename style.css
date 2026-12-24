@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.63
+Version: 1.0.64
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -752,4 +752,29 @@ figure.xm-visual { margin: 0; }
 	.xm-footer { padding-block: 48px 32px; }
 	.xm-footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
 	.xm-footer .xm-footer__legal { margin-top: 36px !important; }
+}
+
+/* 1.0.64: comparison table, risk box and links in notes on landing pages */
+.xm-compare { margin: 0; overflow-x: auto; }
+.xm-compare table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; line-height: 1.5; background: var(--wp--preset--color--ground); border: 1px solid var(--wp--preset--color--line); border-radius: 16px; overflow: hidden; }
+.xm-compare th, .xm-compare td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--wp--preset--color--line); }
+.xm-compare tbody tr:last-child td { border-bottom: 0; }
+.xm-compare thead th { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--wp--preset--color--muted); background: var(--wp--preset--color--surface); }
+.xm-compare thead th:last-child { background: var(--wp--preset--color--ink); color: #D4FF3A; }
+.xm-compare td:first-child { font-weight: 600; width: 24%; }
+.xm-compare td:nth-child(2) { color: var(--wp--preset--color--muted); }
+.xm-compare td:last-child { font-weight: 500; background: #FBFFE6; }
+.wp-block-group.xm-promise { max-width: 860px; margin-inline: auto; padding: 40px; border: 1.5px solid var(--wp--preset--color--ink); background: var(--wp--preset--color--ground); }
+.xm-promise > * + * { margin-block-start: 16px; }
+.xm-promise .xm-list-yes { margin-block-start: 24px; }
+.xm-promise .xm-buttons { margin-block-start: 28px; }
+.xm-small-note a { text-decoration: underline; text-underline-offset: 3px; }
+.xm-lp-hero .xm-eyebrow-pill { max-width: 100%; line-height: 1.4; }
+@media (max-width: 600px) {
+	.xm-compare table { font-size: 14px; }
+	.xm-compare th, .xm-compare td { padding: 10px 10px; }
+	.xm-compare thead th { font-size: 11px; letter-spacing: 0.04em; }
+	.xm-compare td:first-child { width: 28%; }
+	.wp-block-group.xm-promise { padding: 28px 22px; }
+	.xm-lp-hero .xm-eyebrow-pill { border-radius: 14px; }
 }
