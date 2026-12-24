@@ -476,6 +476,19 @@ function xpertmark_calculator_tools() {
 				array( 'fee', __( 'Monthly management cost (agency fee or in-house time)', 'xpertmark' ), 'money', 1000 ),
 			),
 		),
+		'poas'            => array(
+			'title'  => __( 'POAS calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'spend', __( 'Ad spend', 'xpertmark' ), 'money', 4000 ),
+				array( 'revenue', __( 'Revenue from ad-driven orders', 'xpertmark' ), 'money', 16000 ),
+				array( 'orders', __( 'Number of orders', 'xpertmark' ), 'num', 200 ),
+				array( 'cogs', __( 'Product costs, as a share of revenue', 'xpertmark' ), 'pct', 45 ),
+				array( 'ship', __( 'Shipping and fulfilment cost per order', 'xpertmark' ), 'money', 6 ),
+				array( 'fees', __( 'Payment and marketplace fees', 'xpertmark' ), 'pct', 3 ),
+				array( 'returns', __( 'Share of revenue refunded (returns)', 'xpertmark' ), 'pct', 5 ),
+				array( 'target', __( 'POAS you want (1.0 = break-even)', 'xpertmark' ), 'x', 1.3 ),
+			),
+		),
 		'utm-builder'     => array(
 			'title'  => __( 'UTM builder', 'xpertmark' ),
 			'fields' => array(

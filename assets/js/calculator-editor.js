@@ -23,7 +23,8 @@
 								{ label: 'App CAC and payback', value: 'app-cac' },
 								{ label: 'Ad network quality', value: 'network-quality' },
 								{ label: 'Creative testing budget', value: 'creative-test' },
-								{ label: 'Google Ads ROI', value: 'ads-roi' }
+								{ label: 'Google Ads ROI', value: 'ads-roi' },
+								{ label: 'POAS', value: 'poas' }
 							],
 							onChange: function ( v ) { props.setAttributes( { tool: v } ); }
 						} ) ) ),

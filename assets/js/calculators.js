@@ -234,6 +234,37 @@
 			}
 			return view( money( cur, a.profit, 0 ), 'Monthly profit after ads and management', rows, note, tone );
 		},
+		'poas': function ( f, cur ) {
+			var spend = num( f, 'spend' ), rev = num( f, 'revenue' ), orders = num( f, 'orders' ) || 0, cogs = ( num( f, 'cogs' ) || 0 ) / 100;
+			var ship = num( f, 'ship' ) || 0, fees = ( num( f, 'fees' ) || 0 ) / 100, ret = ( num( f, 'returns' ) || 0 ) / 100, target = num( f, 'target' );
+			if ( ! ( spend > 0 && rev > 0 ) ) { return incomplete(); }
+			var kept = rev * ( 1 - ret ), gp = kept - kept * cogs - ship * orders - rev * fees;
+			var poas = gp / spend, after = gp - spend, rate = gp / rev;
+			var rows = [
+				[ 'Return on ad spend (ROAS)', fmt( rev / spend, 2 ) + 'x' ],
+				[ 'Gross profit before ads', money( cur, gp, 0 ) ],
+				[ 'Profit after ad spend', money( cur, after, 0 ) ],
+			];
+			if ( orders > 0 ) { rows.push( [ 'Gross profit per order', money( cur, gp / orders ) ] ); }
+			if ( rate > 0 ) {
+				rows.push( [ 'Break-even ROAS (POAS 1.0)', fmt( 1 / rate, 2 ) + 'x' ] );
+				if ( target > 0 ) {
+					rows.push( [ 'Target ROAS for POAS ' + fmt( target, 2 ), fmt( target / rate, 2 ) + 'x' ] );
+					rows.push( [ 'Most you could spend at this revenue', money( cur, gp / target, 0 ) ] );
+				}
+			}
+			var note, tone;
+			if ( gp <= 0 ) {
+				note = 'These orders make <strong>no gross profit</strong> even before ads. Look at product costs, shipping, fees and discounting before spending more.' + auditLink; tone = 'bad';
+			} else if ( poas < 1 ) {
+				note = 'The ads cost more than the gross profit they bring in, so these orders <strong>lose money</strong>. Check which products or campaigns drag the average down before cutting everything.' + auditLink; tone = 'bad';
+			} else if ( target > 0 && poas < target ) {
+				note = 'Profitable, but below the POAS you want. Raising your ROAS target to ' + fmt( target / rate, 2 ) + 'x, or moving budget to higher-margin products, would close the gap.'; tone = '';
+			} else {
+				note = 'Healthy. Each ' + cur + '1 of ads returns ' + money( cur, poas ) + ' of gross profit. Set ROAS targets by margin band rather than one target for the whole account.'; tone = 'good';
+			}
+			return view( fmt( poas, 2 ), 'POAS (gross profit ÷ ad spend)', rows, note, tone );
+		},
 		'utm-builder': function ( f ) {
 			var url = str( f, 'url' );
 			if ( ! url ) { return incomplete( 'Add the page URL and at least source, medium and campaign.' ); }
