@@ -80,7 +80,8 @@ function xpertmark_author_details() {
 			'name'     => 'Salman Saleem',
 			'role'     => 'Founder, XpertMark',
 			'initials' => 'SS',
-			'bio'      => 'Salman Saleem is the founder of XpertMark, a London-based performance marketing agency. He has 8+ years in performance marketing and has managed $30M+ in ad spend for 30+ brands on Google and Meta.',
+			'bio'      => 'Salman Saleem is the founder of XpertMark, a London-based performance marketing agency. He has 8+ years in performance marketing, in-house at Cloudways and Rapyd Cloud and at agencies including GroupM, Famous Wolf and FAIR Consulting Group, and has managed $30M+ in ad spend for 30+ brands.',
+			'linkedin' => 'https://www.linkedin.com/in/salmanlashkari/',
 		)
 	);
 }
@@ -194,12 +195,15 @@ function xpertmark_render_share( $attributes, $content, $block ) {
 function xpertmark_render_author_box() {
 	$author = xpertmark_author_details();
 	return sprintf(
-		'<section class="xm-author" aria-label="%1$s"><span class="xm-initials xm-initials--lg" aria-hidden="true">%2$s</span><p class="xm-author__name">%3$s</p><p class="xm-author__role">%4$s</p><p class="xm-author__bio">%5$s</p></section>',
+		'<section class="xm-author" aria-label="%1$s"><span class="xm-initials xm-initials--lg" aria-hidden="true">%2$s</span><p class="xm-author__name">%3$s</p><p class="xm-author__role">%4$s</p><p class="xm-author__bio">%5$s</p><p class="xm-links xm-author__links"><a href="%6$s">%7$s</a>%8$s</p></section>',
 		esc_attr__( 'About the author', 'xpertmark' ),
 		esc_html( $author['initials'] ),
 		esc_html( $author['name'] ),
 		esc_html( $author['role'] ),
-		esc_html( $author['bio'] )
+		esc_html( $author['bio'] ),
+		esc_url( home_url( '/about/' ) ),
+		esc_html__( 'More about Salman', 'xpertmark' ),
+		empty( $author['linkedin'] ) ? '' : ' <span aria-hidden="true">·</span> <a href="' . esc_url( $author['linkedin'] ) . '" target="_blank" rel="me noopener">' . esc_html__( 'LinkedIn', 'xpertmark' ) . '</a>'
 	);
 }
 

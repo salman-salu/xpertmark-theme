@@ -34,7 +34,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"xm-muted"} -->
-<p class="xm-muted">Before XpertMark, Salman led paid media and growth at GroupM, Rapyd Cloud and Cloudways for brands across the UK, US, Australia, the Middle East and South Asia. His campaigns won two national awards for clients, Best Instagram Campaign and Best Digital Startup, and one of his GroupM case studies ranked 2nd globally.</p>
+<p class="xm-muted">Before XpertMark, Salman ran paid media and growth in-house at Cloudways and Rapyd Cloud, and at agencies including GroupM, Famous Wolf and FAIR Consulting Group in Australia, for brands across the UK, US, Australia, the Middle East and South Asia. His campaigns won two national awards for clients, Best Instagram Campaign and Best Digital Startup, and one of his GroupM case studies ranked 2nd globally.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"xm-tags","layout":{"type":"flex","flexWrap":"wrap"}} -->
@@ -53,7 +53,11 @@
 <!-- wp:paragraph {"className":"xm-tag"} -->
 <p class="xm-tag">Based in London, UK</p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"xm-links"} -->
+<p class="xm-links"><a href="/about/">More about Salman</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/salmanlashkari/" target="_blank" rel="me noopener">Salman on LinkedIn</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group --></div>

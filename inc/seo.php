@@ -141,6 +141,7 @@ function xpertmark_footer_nav() {
 		),
 		'Company'   => array(
 			array( 'About Salman', '/about/' ),
+			array( 'Salman on LinkedIn', 'https://www.linkedin.com/in/salmanlashkari/' ),
 			array( 'Results', '/#results' ),
 			array( 'How it works', '/#how-it-works' ),
 			array( 'Pricing', '/#pricing' ),
