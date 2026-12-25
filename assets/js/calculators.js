@@ -440,6 +440,38 @@
 			note += ' Fees are only half the story: deals usually get more visibility, so try a higher unit count for the deal before you choose. Deals also need Amazon\'s eligibility checks. Default fees are Amazon US outside peak events (December 2026): check Seller Central for your store and dates.';
 			return view( best[ 0 ], 'Cheapest promotion at these numbers', rows, note, tone );
 		},
+		'freight-cost': function ( f, cur ) {
+			var units = num( f, 'units' ), per = num( f, 'per' ), l = num( f, 'len' ), w = num( f, 'wid' ), h = num( f, 'hei' ), kg = num( f, 'kg' );
+			var value = num( f, 'value' ) || 0, duty = ( num( f, 'duty' ) || 0 ) / 100, fixed = num( f, 'fixed' ) || 0;
+			var sea = num( f, 'sea' ), air = num( f, 'air' ), exp = num( f, 'exp' );
+			if ( ! ( units > 0 && per > 0 && l > 0 && w > 0 && h > 0 && kg > 0 ) ) { return incomplete( 'Add the units, units per carton, carton size and carton weight.' ); }
+			var cartons = Math.ceil( units / per ), cbm = cartons * l * w * h / 1000000, actual = cartons * kg;
+			var airKg = cartons * Math.max( kg, l * w * h / 6000 ), expKg = cartons * Math.max( kg, l * w * h / 5000 );
+			var dutyCost = units * value * duty, extra = fixed + dutyCost;
+			var modes = [];
+			if ( sea > 0 ) { modes.push( [ 'Sea', Math.max( cbm, 1 ) * sea ] ); }
+			if ( air > 0 ) { modes.push( [ 'Air', airKg * air ] ); }
+			if ( exp > 0 ) { modes.push( [ 'Express', expKg * exp ] ); }
+			if ( ! modes.length ) { return incomplete( 'Add at least one freight rate: sea, air or express.' ); }
+			var rows = [
+				[ 'Cartons', fmt( cartons, 0 ) ],
+				[ 'Total volume', fmt( cbm, 2 ) + ' m³' ],
+				[ 'Actual weight', fmt( actual, 0 ) + ' kg' ],
+				[ 'Air chargeable weight (÷ 6,000)', fmt( airKg, 0 ) + ' kg' ],
+				[ 'Express chargeable weight (÷ 5,000)', fmt( expKg, 0 ) + ' kg' ],
+				[ 'Duty on the goods', money( cur, dutyCost, 0 ) ],
+			];
+			modes.forEach( function ( m ) {
+				rows.push( [ m[ 0 ] + ' per unit (freight ' + money( cur, m[ 1 ], 0 ) + ')', money( cur, ( m[ 1 ] + extra ) / units ) ] );
+			} );
+			var best = modes.slice().sort( function ( a, b ) { return a[ 1 ] - b[ 1 ]; } )[ 0 ];
+			var note = 'Per-unit costs include duty and your clearance and delivery costs.';
+			if ( cbm < 1 && sea > 0 ) { note += ' Sea freight is charged on at least 1 m³, so small shipments pay the minimum.'; }
+			if ( airKg > actual * 1.05 ) { note += ' Your cartons are light for their size, so air is charged on volume, not weight. A smaller carton or more units per carton would cut the cost.'; }
+			if ( kg > 23 ) { note += ' Cartons over about 23 kg (50 lb) need team-lift labels at Amazon, and many warehouses limit carton weight.'; }
+			note += ' Example rates are illustrative: use your forwarder\'s quotes. In the UK, duty is charged on the goods plus freight, so it will be slightly higher than shown.';
+			return view( best[ 0 ] + ': ' + money( cur, ( best[ 1 ] + extra ) / units ), 'Cheapest shipping cost per unit, with duty', rows, note, '' );
+		},
 		'utm-builder': function ( f ) {
 			var url = str( f, 'url' );
 			if ( ! url ) { return incomplete( 'Add the page URL and at least source, medium and campaign.' ); }

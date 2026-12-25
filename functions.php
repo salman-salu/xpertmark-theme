@@ -553,6 +553,23 @@ function xpertmark_calculator_tools() {
 				array( 'ped', __( 'Prime Exclusive Discount fee per campaign', 'xpertmark' ), 'money', 100 ),
 			),
 		),
+		'freight-cost'    => array(
+			'title'  => __( 'Shipping cost per unit calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'units', __( 'Units in the shipment', 'xpertmark' ), 'num', 1000 ),
+				array( 'per', __( 'Units per carton', 'xpertmark' ), 'num', 40 ),
+				array( 'len', __( 'Carton length (cm)', 'xpertmark' ), 'num', 50 ),
+				array( 'wid', __( 'Carton width (cm)', 'xpertmark' ), 'num', 40 ),
+				array( 'hei', __( 'Carton height (cm)', 'xpertmark' ), 'num', 35 ),
+				array( 'kg', __( 'Carton weight (kg)', 'xpertmark' ), 'num', 12 ),
+				array( 'value', __( 'Product cost per unit (for duty)', 'xpertmark' ), 'money', 6 ),
+				array( 'duty', __( 'Duty rate', 'xpertmark' ), 'pct', 10 ),
+				array( 'fixed', __( 'Clearance, handling and delivery per shipment', 'xpertmark' ), 'money', 450 ),
+				array( 'sea', __( 'Sea rate per cubic metre', 'xpertmark' ), 'money', 120 ),
+				array( 'air', __( 'Air rate per kg', 'xpertmark' ), 'money', 7 ),
+				array( 'exp', __( 'Express courier rate per kg (optional)', 'xpertmark' ), 'money', 9 ),
+			),
+		),
 		'utm-builder'     => array(
 			'title'  => __( 'UTM builder', 'xpertmark' ),
 			'fields' => array(
