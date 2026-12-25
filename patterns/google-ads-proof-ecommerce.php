@@ -138,7 +138,7 @@
 
 <!-- wp:buttons {"className":"xm-buttons"} -->
 <div class="wp-block-buttons xm-buttons"><!-- wp:button {"className":"xm-btn--outline"} -->
-<div class="wp-block-button xm-btn--outline"><a class="wp-block-button__link wp-element-button" href="/google-ads-results/">See all seven results</a></div>
+<div class="wp-block-button xm-btn--outline"><a class="wp-block-button__link wp-element-button" href="/google-ads-results/">See all eleven results</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>

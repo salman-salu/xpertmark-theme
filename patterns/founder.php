@@ -43,6 +43,14 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"xm-tag"} -->
+<p class="xm-tag">Meta Blueprint certified</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-tag"} -->
+<p class="xm-tag">TikTok Academy certified</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-tag"} -->
 <p class="xm-tag">Ex-GroupM Senior Performance Manager</p>
 <!-- /wp:paragraph -->
 

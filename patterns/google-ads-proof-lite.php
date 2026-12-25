@@ -19,7 +19,7 @@
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"xm-lead"} -->
-<p class="xm-lead">Four of the seven accounts on my results page, with the original screenshots from Google Ads.</p>
+<p class="xm-lead">Four of the eleven accounts on my results page, with the original screenshots from Google Ads.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"xm-proof-grid","layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"340px"}} -->
@@ -138,7 +138,7 @@
 
 <!-- wp:buttons {"className":"xm-buttons"} -->
 <div class="wp-block-buttons xm-buttons"><!-- wp:button {"className":"xm-btn--outline"} -->
-<div class="wp-block-button xm-btn--outline"><a class="wp-block-button__link wp-element-button" href="/google-ads-results/">See all seven results</a></div>
+<div class="wp-block-button xm-btn--outline"><a class="wp-block-button__link wp-element-button" href="/google-ads-results/">See all eleven results</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
