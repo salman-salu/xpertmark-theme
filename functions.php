@@ -570,6 +570,21 @@ function xpertmark_calculator_tools() {
 				array( 'exp', __( 'Express courier rate per kg (optional)', 'xpertmark' ), 'money', 9 ),
 			),
 		),
+		'landed-cost'     => array(
+			'title'  => __( 'Landed cost calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'units', __( 'Units in the order', 'xpertmark' ), 'num', 1000 ),
+				array( 'price', __( 'Supplier price per unit', 'xpertmark' ), 'money', 6 ),
+				array( 'origin', __( 'Origin charges (EXW only: collection, export clearance)', 'xpertmark' ), 'money', 0 ),
+				array( 'freight', __( 'Main freight for the order', 'xpertmark' ), 'money', 900 ),
+				array( 'ins', __( 'Insurance (% of goods and freight)', 'xpertmark' ), 'pct', 0.5 ),
+				array( 'duty', __( 'Duty rate', 'xpertmark' ), 'pct', 10 ),
+				array( 'cif', __( 'Charge duty on freight and insurance too? 1 = yes (UK, EU), 0 = no (US)', 'xpertmark' ), 'num', 1 ),
+				array( 'dest', __( 'Destination charges (port, clearance, broker, delivery)', 'xpertmark' ), 'money', 350 ),
+				array( 'vat', __( 'Import VAT or GST rate (0 if none)', 'xpertmark' ), 'pct', 20 ),
+				array( 'sell', __( 'Selling price per unit, excluding VAT (optional)', 'xpertmark' ), 'money', 25 ),
+			),
+		),
 		'utm-builder'     => array(
 			'title'  => __( 'UTM builder', 'xpertmark' ),
 			'fields' => array(

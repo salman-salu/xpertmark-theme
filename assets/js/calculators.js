@@ -472,6 +472,41 @@
 			note += ' Example rates are illustrative: use your forwarder\'s quotes. In the UK, duty is charged on the goods plus freight, so it will be slightly higher than shown.';
 			return view( best[ 0 ] + ': ' + money( cur, ( best[ 1 ] + extra ) / units ), 'Cheapest shipping cost per unit, with duty', rows, note, '' );
 		},
+		'landed-cost': function ( f, cur ) {
+			var units = num( f, 'units' ), price = num( f, 'price' );
+			var origin = num( f, 'origin' ) || 0, freight = num( f, 'freight' ) || 0, ins = ( num( f, 'ins' ) || 0 ) / 100;
+			var duty = ( num( f, 'duty' ) || 0 ) / 100, cif = num( f, 'cif' ), dest = num( f, 'dest' ) || 0, vat = ( num( f, 'vat' ) || 0 ) / 100, sell = num( f, 'sell' ) || 0;
+			if ( ! ( units > 0 && price > 0 ) ) { return incomplete( 'Add the number of units and the supplier price per unit.' ); }
+			var goods = units * price, transport = origin + freight, insurance = ( goods + transport ) * ins;
+			var onFreight = ( cif === null || isNaN( cif ) ) ? true : cif >= 1;
+			var dutyBase = onFreight ? goods + transport + insurance : goods;
+			var dutyCost = dutyBase * duty;
+			var landed = goods + transport + insurance + dutyCost + dest, perUnit = landed / units;
+			var vatBase = goods + transport + insurance + dutyCost + dest;
+			var vatCost = vatBase * vat;
+			var rows = [
+				[ 'Goods', money( cur, goods, 0 ) ],
+				[ 'Origin charges and main freight', money( cur, transport, 0 ) ],
+				[ 'Insurance', money( cur, insurance, 2 ) ],
+				[ 'Duty (' + ( onFreight ? 'on goods, freight and insurance' : 'on goods value' ) + ')', money( cur, dutyCost, 2 ) ],
+				[ 'Destination charges', money( cur, dest, 0 ) ],
+				[ 'Total landed cost', money( cur, landed, 2 ) ],
+				[ 'Landed cost vs supplier price', '+' + fmt( ( perUnit / price - 1 ) * 100, 0 ) + '%' ],
+			];
+			if ( vat > 0 ) { rows.push( [ 'Import VAT or GST to fund', money( cur, vatCost, 2 ) ] ); }
+			if ( sell > 0 ) {
+				var gm = sell - perUnit;
+				rows.push( [ 'Gross profit per unit before fees and ads', money( cur, gm ) ] );
+				rows.push( [ 'Gross margin before fees and ads', fmt( gm / sell * 100, 1 ) + '%' ] );
+			}
+			var note = 'Landed cost includes freight, insurance, duty and destination charges, but not import VAT, which VAT-registered importers can usually reclaim.';
+			if ( vat > 0 ) { note += ' Import VAT is worked out on the customs value plus duty and destination costs, and you need the cash until you reclaim it (or use postponed VAT accounting in the UK).'; }
+			if ( onFreight ) { note += ' UK and EU customs value includes freight and insurance to the border. For US imports, set the duty option to 0.'; }
+			else { note += ' US duty is generally based on the goods value, with international freight and insurance excluded if shown separately.'; }
+			note += ' Check your commodity code for the right duty rate. Example figures are illustrative.';
+			if ( sell > 0 && ( sell - perUnit ) / sell < 0.5 ) { note += ' Your gross margin is under 50% before marketplace fees and advertising, which leaves little room for ad costs.'; }
+			return view( money( cur, perUnit ), 'Landed cost per unit', rows, note, '' );
+		},
 		'utm-builder': function ( f ) {
 			var url = str( f, 'url' );
 			if ( ! url ) { return incomplete( 'Add the page URL and at least source, medium and campaign.' ); }
