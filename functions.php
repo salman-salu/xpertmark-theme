@@ -537,6 +537,22 @@ function xpertmark_calculator_tools() {
 				array( 'target', __( 'POAS you want (1.0 = break-even)', 'xpertmark' ), 'x', 1.3 ),
 			),
 		),
+		'amazon-promo-fee' => array(
+			'title'  => __( 'Amazon promotion fee calculator', 'xpertmark' ),
+			'fields' => array(
+				array( 'price', __( 'Normal selling price', 'xpertmark' ), 'money', 30 ),
+				array( 'disc', __( 'Discount', 'xpertmark' ), 'pct', 20 ),
+				array( 'units', __( 'Units you expect to sell on promotion', 'xpertmark' ), 'num', 200 ),
+				array( 'cost', __( 'Product, shipping and Amazon fees per unit', 'xpertmark' ), 'money', 15 ),
+				array( 'days', __( 'Deal length, in days', 'xpertmark' ), 'num', 1 ),
+				array( 'cfee', __( 'Coupon fee per coupon', 'xpertmark' ), 'money', 5 ),
+				array( 'cpct', __( 'Coupon fee, share of coupon sales', 'xpertmark' ), 'pct', 2.5 ),
+				array( 'dfee', __( 'Deal fee per day', 'xpertmark' ), 'money', 70 ),
+				array( 'dpct', __( 'Deal fee, share of deal sales', 'xpertmark' ), 'pct', 1 ),
+				array( 'dcap', __( 'Cap on the share part of the deal fee (optional)', 'xpertmark' ), 'money', 2000 ),
+				array( 'ped', __( 'Prime Exclusive Discount fee per campaign', 'xpertmark' ), 'money', 100 ),
+			),
+		),
 		'utm-builder'     => array(
 			'title'  => __( 'UTM builder', 'xpertmark' ),
 			'fields' => array(

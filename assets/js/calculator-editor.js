@@ -25,6 +25,7 @@
 								{ label: 'Creative testing budget', value: 'creative-test' },
 								{ label: 'Google Ads ROI', value: 'ads-roi' },
 								{ label: 'POAS', value: 'poas' },
+								{ label: 'Amazon promotion fees', value: 'amazon-promo-fee' },
 								{ label: 'Bundle pricing', value: 'bundle-price' },
 								{ label: 'Amazon ACoS and TACoS', value: 'amazon-acos' },
 								{ label: 'Meta ROAS lag', value: 'roas-lag' },

@@ -399,6 +399,47 @@
 			}
 			return view( fmt( poas, 2 ), 'POAS (gross profit ÷ ad spend)', rows, note, tone );
 		},
+		'amazon-promo-fee': function ( f, cur ) {
+			var price = num( f, 'price' ), disc = ( num( f, 'disc' ) || 0 ) / 100, units = num( f, 'units' ), cost = num( f, 'cost' ) || 0;
+			var days = Math.max( 1, num( f, 'days' ) || 1 ), cfee = num( f, 'cfee' ) || 0, cpct = ( num( f, 'cpct' ) || 0 ) / 100;
+			var dfee = num( f, 'dfee' ) || 0, dpct = ( num( f, 'dpct' ) || 0 ) / 100, dcap = num( f, 'dcap' ), ped = num( f, 'ped' ) || 0;
+			if ( ! ( price > 0 && disc > 0 && disc < 1 && units > 0 ) ) { return incomplete( 'Add your price, discount and the units you expect to sell.' ); }
+			var promo = price * ( 1 - disc ), sales = promo * units, discCost = price * disc * units;
+			var dvar = sales * dpct, capped = dcap > 0 && dvar > dcap;
+			if ( capped ) { dvar = dcap; }
+			var opts = [
+				[ 'Coupon', cfee + sales * cpct, 'coupon' ],
+				[ days === 1 ? 'Deal (1 day)' : 'Deal (' + fmt( days, 0 ) + ' days)', dfee * days + dvar, 'deal' ],
+				[ 'Prime Exclusive Discount', ped, 'Prime Exclusive Discount' ],
+			];
+			var best = opts.slice().sort( function ( a, b ) { return a[ 1 ] - b[ 1 ]; } )[ 0 ];
+			var rows = [
+				[ 'Promo price', money( cur, promo ) ],
+				[ 'Sales at promo price', money( cur, sales, 0 ) ],
+				[ 'Cost of the discount', money( cur, discCost, 0 ) ],
+			];
+			opts.forEach( function ( o ) {
+				rows.push( [ o[ 0 ] + ' fee', money( cur, o[ 1 ], 0 ) + ' (' + money( cur, ( discCost + o[ 1 ] ) / units ) + ' per unit, discount included)' ] );
+			} );
+			var full = price - cost, perUnit = promo - cost - best[ 1 ] / units;
+			rows.push( [ 'Profit per unit at full price', money( cur, full ) ] );
+			rows.push( [ 'Profit per unit on promotion (' + best[ 2 ] + ')', money( cur, perUnit ) ] );
+			if ( cpct > dpct && ! capped ) {
+				var be = ( dfee * days - cfee ) / ( cpct - dpct );
+				if ( be > 0 ) { rows.push( [ 'Coupon sales where the deal becomes cheaper', money( cur, be, 0 ) ] ); }
+			}
+			var note, tone;
+			if ( perUnit <= 0 ) {
+				note = 'Each promotion sale <strong>loses money</strong> after the discount and fee. Only run it on purpose, for example to get a new product seen at launch, with a set budget. Otherwise, lower the discount.'; tone = 'bad';
+			} else if ( perUnit < full * 0.5 ) {
+				note = 'Still profitable, but the promotion takes more than half your normal profit per unit. Make sure it brings extra sales, not just cheaper sales to people who would have bought anyway.'; tone = '';
+			} else {
+				note = 'The promotion keeps most of your profit per unit. The ' + best[ 2 ] + ' is the cheapest way to run it at these numbers.'; tone = 'good';
+			}
+			if ( capped ) { note += ' The share part of the deal fee has hit its cap.'; }
+			note += ' Fees are only half the story: deals usually get more visibility, so try a higher unit count for the deal before you choose. Deals also need Amazon\'s eligibility checks. Default fees are Amazon US outside peak events (December 2026): check Seller Central for your store and dates.';
+			return view( best[ 0 ], 'Cheapest promotion at these numbers', rows, note, tone );
+		},
 		'utm-builder': function ( f ) {
 			var url = str( f, 'url' );
 			if ( ! url ) { return incomplete( 'Add the page URL and at least source, medium and campaign.' ); }
