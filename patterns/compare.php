@@ -6,8 +6,8 @@
  * Description: XpertMark compared with a typical agency and a freelancer.
  */
 ?>
-<!-- wp:group {"tagName":"section","className":"xm-section xm-compare-section","layout":{"type":"constrained"}} -->
-<section class="wp-block-group xm-section xm-compare-section"><!-- wp:group {"className":"xm-wrap"} -->
+<!-- wp:group {"tagName":"section","className":"xm-section xm-vs-section","layout":{"type":"constrained"}} -->
+<section class="wp-block-group xm-section xm-vs-section"><!-- wp:group {"className":"xm-wrap"} -->
 <div class="wp-block-group xm-wrap"><!-- wp:group {"className":"xm-head"} -->
 <div class="wp-block-group xm-head"><!-- wp:paragraph {"className":"xm-eyebrow"} -->
 <p class="xm-eyebrow">How we compare</p>
@@ -18,8 +18,8 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:table {"className":"xm-compare"} -->
-<figure class="wp-block-table xm-compare"><table><thead><tr><th></th><th class="is-us">XpertMark</th><th>Typical agency</th><th>Freelancer</th></tr></thead><tbody>
+<!-- wp:table {"className":"xm-vs"} -->
+<figure class="wp-block-table xm-vs"><table><thead><tr><th></th><th class="is-us">XpertMark</th><th>Typical agency</th><th>Freelancer</th></tr></thead><tbody>
 <tr><th scope="row">Who runs your account</th><td class="is-us"><strong>The founder, hands-on.</strong> 8+ years and $30M+ in ad spend managed.</td><td>A senior pitches, then a junior runs it day to day.</td><td>One person, often juggling a long client list.</td></tr>
 <tr><th scope="row">Channels</th><td class="is-us"><strong>Google, Meta, TikTok and Amazon</strong>, planned as one budget.</td><td>Often split across teams, each protecting its own channel.</td><td>Usually one or two channels.</td></tr>
 <tr><th scope="row">Tracking</th><td class="is-us"><strong>Client-side and server-side tracking</strong> set up and checked before we scale.</td><td>Often left to your developer or an add-on fee.</td><td>Depends on the person.</td></tr>

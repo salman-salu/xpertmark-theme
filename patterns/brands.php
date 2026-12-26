@@ -22,7 +22,7 @@
 	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/the-solar-store.png" alt="The Solar Store" width="356" height="160" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/off-grid-source.png" alt="Off-Grid Source" width="412" height="122" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/romi-boutique.png" alt="Romi Boutique" width="230" height="156" loading="lazy" decoding="async"></li>
-	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/malama-mushrooms.png" alt="Mālama Mushrooms" width="137" height="160" loading="lazy" decoding="async"></li>
+	<li class="xm-logo-wall__item is-light"><img src="/wp-content/themes/xpertmark/assets/logos/malama-mushrooms.png" alt="Mālama Mushrooms" width="137" height="160" loading="lazy" decoding="async"></li>
 </ul>
 <!-- /wp:html -->
 
