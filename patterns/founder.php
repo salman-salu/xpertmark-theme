@@ -30,11 +30,15 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">You work with the person who has done this for 8+ years, not a junior account manager.</h2>
+<h2 class="wp-block-heading">A senior team on every account, led by a founder with 8+ years. No junior account managers.</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"xm-muted"} -->
 <p class="xm-muted">Before XpertMark, Salman ran paid media and growth in-house at Cloudways and Rapyd Cloud, and at agencies including GroupM, Famous Wolf and FAIR Consulting Group in Australia, for brands across the UK, US, Australia, the Middle East and South Asia. His campaigns won two national awards for clients, Best Instagram Campaign and Best Digital Startup, and one of his GroupM case studies ranked 2nd globally.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-muted"} -->
+<p class="xm-muted">At XpertMark he leads a team of senior specialists in paid media, creative and tracking, each with 8+ years of hands-on experience. He sets the strategy on every account, and the specialists run the channels with him.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"xm-tags","layout":{"type":"flex","flexWrap":"wrap"}} -->

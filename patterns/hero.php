@@ -18,7 +18,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"xm-lead"} -->
-<p class="xm-lead">XpertMark is a founder-led performance marketing agency. We run Google, Meta, TikTok and Amazon ads for brands that are done paying for reports. One team owns your media buying, creative and tracking, and answers to one number: profitable revenue.</p>
+<p class="xm-lead">XpertMark is a performance marketing agency with a senior team, led by founder Salman Saleem. We run Google, Meta, TikTok and Amazon ads for brands that are done paying for reports. Specialists with 8+ years each own your media buying, creative and tracking, and answer to one number: profitable revenue.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"xm-checklist"} -->
