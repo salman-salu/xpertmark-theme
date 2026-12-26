@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.75
+Version: 1.0.76
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -875,7 +875,9 @@ header.wp-block-template-part .xm-header { border-bottom: 1px solid transparent;
 .xm-logo-wall__item img { max-height: 40px; max-width: 100%; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: 0.72; transition: filter 0.2s, opacity 0.2s; }
 .xm-logo-wall__item:hover img { filter: none; opacity: 1; }
 .xm-logo-wall__item.is-light img { filter: grayscale(1) brightness(0.5) contrast(1.8); opacity: 0.8; max-height: 56px; }
-.xm-brands__more { margin: 20px auto 0; max-width: 820px; font-size: 14.5px; line-height: 1.6; color: var(--wp--preset--color--muted); }
+.xm-logo-wall__item.is-tall img { max-height: 54px; }
+.xm-logo-wall__item.is-wide { padding-inline: 14px; }
+.xm-logo-wall__item.is-text span { font-family: var(--wp--preset--font-family--space-grotesk); font-weight: 700; font-size: 17px; line-height: 1.15; letter-spacing: -0.01em; text-align: center; color: #55564F; }
 .xm-vs { margin: 0; overflow-x: auto; }
 .xm-vs table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; font-size: 15px; line-height: 1.5; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: 20px; overflow: hidden; }
 .xm-vs th, .xm-vs td { padding: 16px 18px; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid var(--wp--preset--color--line); }
@@ -896,7 +898,11 @@ header.wp-block-template-part .xm-header { border-bottom: 1px solid transparent;
 	.xm-header .wp-block-button.xm-btn--small .wp-block-button__link { padding: 9px 14px; font-size: 14px; white-space: nowrap; }
 	.wp-block-group.xm-header__right { gap: 12px; flex-wrap: nowrap; }
 	.xm-topbar { font-size: 13px; }
-	.xm-logo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-	.xm-logo-wall__item { height: 72px; padding: 14px 16px; }
-	.xm-logo-wall__item img { max-height: 32px; }
+	.xm-logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+	.xm-logo-wall__item { height: 64px; padding: 10px; border-radius: 12px; }
+	.xm-logo-wall__item img { max-height: 28px; }
+	.xm-logo-wall__item.is-tall img { max-height: 40px; }
+	.xm-logo-wall__item.is-light img { max-height: 40px; }
+	.xm-logo-wall__item.is-wide { padding-inline: 8px; }
+	.xm-logo-wall__item.is-text span { font-size: 13px; }
 }

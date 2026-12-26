@@ -6,8 +6,8 @@
  * Description: Who runs your account.
  */
 ?>
-<!-- wp:group {"tagName":"section","className":"xm-section xm-section--flush-top","layout":{"type":"constrained"}} -->
-<section class="wp-block-group xm-section xm-section--flush-top"><!-- wp:group {"className":"xm-wrap"} -->
+<!-- wp:group {"tagName":"section","className":"xm-section","layout":{"type":"constrained"}} -->
+<section class="wp-block-group xm-section"><!-- wp:group {"className":"xm-wrap"} -->
 <div class="wp-block-group xm-wrap"><!-- wp:group {"className":"xm-founder"} -->
 <div class="wp-block-group xm-founder"><!-- wp:columns {"verticalAlignment":"center","className":"xm-founder__cols"} -->
 <div class="wp-block-columns are-vertically-aligned-center xm-founder__cols"><!-- wp:column {"width":"30%"} -->
