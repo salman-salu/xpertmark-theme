@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.76
+Version: 1.0.77
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -870,7 +870,8 @@ header.wp-block-template-part .xm-header { border-bottom: 1px solid transparent;
 .xm-dash__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--wp--preset--color--muted-dark); }
 .xm-dash__foot a { color: var(--wp--preset--color--accent); font-weight: 600; text-decoration: none; }
 .xm-dash__foot a:hover { text-decoration: underline; }
-.xm-logo-wall { list-style: none; margin: 28px auto 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; max-width: 1100px; }
+.xm-logo-wall { --cols: 5; --gap: 14px; list-style: none; margin: 28px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); max-width: 1100px; }
+.xm-logo-wall > .xm-logo-wall__item { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0; }
 .xm-logo-wall__item { margin: 0; display: flex; align-items: center; justify-content: center; height: 88px; padding: 18px 22px; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: 16px; }
 .xm-logo-wall__item img { max-height: 40px; max-width: 100%; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: 0.72; transition: filter 0.2s, opacity 0.2s; }
 .xm-logo-wall__item:hover img { filter: none; opacity: 1; }
@@ -890,7 +891,7 @@ header.wp-block-template-part .xm-header { border-bottom: 1px solid transparent;
 .xm-vs thead .is-us { color: var(--wp--preset--color--accent); }
 .xm-vs td.is-us strong { color: #fff; }
 .xm-vs-section .xm-buttons { margin-block-start: 28px; }
-@media (max-width: 1023px) { .xm-logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .xm-logo-wall { --cols: 4; } }
 @media (max-width: 600px) {
 	.xm-hide-sm { display: none; }
 	.xm-show-sm { display: inline; }
@@ -898,7 +899,7 @@ header.wp-block-template-part .xm-header { border-bottom: 1px solid transparent;
 	.xm-header .wp-block-button.xm-btn--small .wp-block-button__link { padding: 9px 14px; font-size: 14px; white-space: nowrap; }
 	.wp-block-group.xm-header__right { gap: 12px; flex-wrap: nowrap; }
 	.xm-topbar { font-size: 13px; }
-	.xm-logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+	.xm-logo-wall { --cols: 3; --gap: 8px; }
 	.xm-logo-wall__item { height: 64px; padding: 10px; border-radius: 12px; }
 	.xm-logo-wall__item img { max-height: 28px; }
 	.xm-logo-wall__item.is-tall img { max-height: 40px; }
