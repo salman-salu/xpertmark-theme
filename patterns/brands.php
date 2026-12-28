@@ -35,7 +35,7 @@
 	<li class="xm-logo-wall__item is-light"><img src="/wp-content/themes/xpertmark/assets/logos/vida-vital-medical.png" alt="VidaVital Medical" width="300" height="160" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/auracles.png" alt="Auracles" width="300" height="98" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/caliray.png" alt="Caliray" width="110" height="37" loading="lazy" decoding="async"></li>
-	<li class="xm-logo-wall__item is-tall"><img src="/wp-content/themes/xpertmark/assets/logos/pots-planters-and-more.png" alt="Pots Planters &amp; More" width="180" height="160" loading="lazy" decoding="async"></li>
+	<li class="xm-logo-wall__item is-tall is-light"><img src="/wp-content/themes/xpertmark/assets/logos/pots-planters-and-more.png" alt="Pots Planters &amp; More" width="180" height="160" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/indoor-golf-outlet.png" alt="Indoor Golf Outlet" width="439" height="160" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item is-wide"><img src="/wp-content/themes/xpertmark/assets/logos/premium-saunas.png" alt="Premium Saunas" width="599" height="78" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/sauna-heaters.png" alt="SaunaHeaters.com" width="818" height="160" loading="lazy" decoding="async"></li>
