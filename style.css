@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.82
+Version: 1.0.83
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -907,3 +907,12 @@ header.wp-block-template-part .xm-header { border-bottom: 1px solid transparent;
 	.xm-logo-wall__item.is-wide { padding-inline: 8px; }
 	.xm-logo-wall__item.is-text span { font-size: 13px; }
 }
+
+/* ---------- Data layer generator and code blocks (1.0.83) ---------- */
+.xm-calc__input select, .xm-calc__input textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1.5px solid var(--wp--preset--color--line); border-radius: 12px; background: var(--wp--preset--color--ground); color: var(--wp--preset--color--ink); }
+.xm-calc__input textarea { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.6; resize: vertical; min-height: 104px; }
+.xm-calc__input select:focus, .xm-calc__input textarea:focus { outline: none; border-color: var(--wp--preset--color--ink); box-shadow: 0 0 0 3px rgba(212, 255, 58, 0.6); }
+.xm-calc__code { margin: 10px 0 14px; padding: 16px 18px; background: #0E0F0B; border: 1px solid #2A2B25; border-radius: 12px; overflow-x: auto; max-height: 480px; }
+.xm-calc__code code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13.5px; line-height: 1.6; color: #E8EBD9; white-space: pre; background: none; padding: 0; }
+.wp-block-code { margin: 1.6em 0; padding: 18px 20px; background: var(--wp--preset--color--ink); border-radius: 14px; overflow-x: auto; }
+.wp-block-code code { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.65; color: #E8EBD9; white-space: pre; background: none; padding: 0; }

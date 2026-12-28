@@ -28,6 +28,7 @@
 								{ label: 'Amazon promotion fees', value: 'amazon-promo-fee' },
 								{ label: 'Shipping cost per unit', value: 'freight-cost' },
 								{ label: 'Landed cost', value: 'landed-cost' },
+								{ label: 'GA4 data layer generator', value: 'datalayer' },
 								{ label: 'Bundle pricing', value: 'bundle-price' },
 								{ label: 'Amazon ACoS and TACoS', value: 'amazon-acos' },
 								{ label: 'Meta ROAS lag', value: 'roas-lag' },

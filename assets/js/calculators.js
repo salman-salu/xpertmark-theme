@@ -507,6 +507,69 @@
 			if ( sell > 0 && ( sell - perUnit ) / sell < 0.5 ) { note += ' Your gross margin is under 50% before marketplace fees and advertising, which leaves little room for ad costs.'; }
 			return view( money( cur, perUnit ), 'Landed cost per unit', rows, note, '' );
 		},
+		'datalayer': function ( f, cur ) {
+			var ev = str( f, 'event' ) || 'purchase', txn = str( f, 'txn' ), coupon = str( f, 'coupon' ), eid = str( f, 'eid' ) !== 'no';
+			var ship = num( f, 'shipping' ), tax = num( f, 'tax' );
+			var code3 = { '£': 'GBP', '$': 'USD', '€': 'EUR' }[ cur ] || 'GBP';
+			var lines = String( ( f.elements.items || {} ).value || '' ).split( /\n/ );
+			var items = [], bad = [], value = 0;
+			lines.forEach( function ( l, i ) {
+				if ( ! l.trim() ) { return; }
+				var p = l.split( '|' ).map( function ( x ) { return x.trim(); } );
+				var price = parseFloat( ( p[ 2 ] || '' ).replace( /[^0-9.\-]/g, '' ) ), qty = parseInt( p[ 3 ], 10 );
+				if ( ! p[ 0 ] && ! p[ 1 ] ) { bad.push( i + 1 ); return; }
+				if ( ! isFinite( price ) ) { bad.push( i + 1 ); return; }
+				if ( ! ( qty > 0 ) ) { qty = 1; }
+				var it = [];
+				if ( p[ 0 ] ) { it.push( [ 'item_id', JSON.stringify( p[ 0 ] ) ] ); }
+				if ( p[ 1 ] ) { it.push( [ 'item_name', JSON.stringify( p[ 1 ] ) ] ); }
+				if ( p[ 5 ] ) { it.push( [ 'item_brand', JSON.stringify( p[ 5 ] ) ] ); }
+				if ( p[ 4 ] ) { it.push( [ 'item_category', JSON.stringify( p[ 4 ] ) ] ); }
+				it.push( [ 'price', ( Math.round( price * 100 ) / 100 ).toFixed( 2 ) ] );
+				it.push( [ 'quantity', String( qty ) ] );
+				items.push( it );
+				value += price * qty;
+			} );
+			if ( ! items.length ) { return incomplete( 'Add at least one product: ID | name | price | quantity.' ); }
+			value = Math.round( value * 100 ) / 100;
+			var needsTxn = ev === 'purchase' || ev === 'refund';
+			var top = [];
+			if ( needsTxn ) { top.push( [ 'transaction_id', JSON.stringify( txn || 'ORDER_ID' ) ] ); }
+			top.push( [ 'value', value.toFixed( 2 ) ] );
+			if ( ev === 'purchase' ) {
+				if ( isFinite( tax ) && tax > 0 ) { top.push( [ 'tax', ( Math.round( tax * 100 ) / 100 ).toFixed( 2 ) ] ); }
+				if ( isFinite( ship ) && ship > 0 ) { top.push( [ 'shipping', ( Math.round( ship * 100 ) / 100 ).toFixed( 2 ) ] ); }
+			}
+			top.push( [ 'currency', JSON.stringify( code3 ) ] );
+			if ( coupon && ( ev === 'purchase' || ev === 'begin_checkout' || ev === 'add_payment_info' ) ) { top.push( [ 'coupon', JSON.stringify( coupon ) ] ); }
+			var ind = '    ', out = 'window.dataLayer = window.dataLayer || [];\ndataLayer.push({ ecommerce: null });\ndataLayer.push({\n  event: "' + ev + '",\n';
+			if ( eid ) {
+				out += '  event_id: ' + ( needsTxn ? JSON.stringify( ( txn || 'ORDER_ID' ) + ( ev === 'refund' ? '-refund' : '' ) ) : 'crypto.randomUUID()' ) + ',\n';
+			}
+			out += '  ecommerce: {\n';
+			top.forEach( function ( kv ) { out += ind + kv[ 0 ] + ': ' + kv[ 1 ] + ',\n'; } );
+			out += ind + 'items: [\n';
+			items.forEach( function ( it, n ) {
+				out += ind + '  {\n';
+				it.forEach( function ( kv, k ) { out += ind + '    ' + kv[ 0 ] + ': ' + kv[ 1 ] + ( k < it.length - 1 ? ',' : '' ) + '\n'; } );
+				out += ind + '  }' + ( n < items.length - 1 ? ',' : '' ) + '\n';
+			} );
+			out += ind + ']\n  }\n});';
+			var names = { view_item: [ 'ViewContent', 'ViewContent' ], add_to_cart: [ 'AddToCart', 'AddToCart' ], begin_checkout: [ 'InitiateCheckout', 'InitiateCheckout' ], add_payment_info: [ 'AddPaymentInfo', 'AddPaymentInfo' ], purchase: [ 'Purchase', 'Purchase' ] }[ ev ];
+			var rows = [ [ 'Event', ev ], [ 'Products', String( items.length ) ], [ 'Value (price × quantity)', money( cur, value ) ], [ 'Currency', code3 ] ];
+			if ( names ) { rows.push( [ 'Meta and TikTok event names', names[ 0 ] + ' / ' + names[ 1 ] ] ); }
+			var note = 'The first push clears the previous e-commerce data so products don\'t leak between events. Value is price × quantity without tax or shipping, as Google recommends.';
+			if ( ev === 'purchase' ) { note += ' Fire it once per order: GA4 removes repeats with the same transaction ID on web streams, but other platforms may not.'; }
+			if ( needsTxn && ! txn ) { note += ' <strong>Add the order ID</strong>: an empty transaction ID makes GA4 treat every purchase as the same one.'; }
+			if ( eid ) { note += needsTxn ? ' The event ID uses the order ID, so the pixel and server events for this order match.' : ' The event ID is created when the event fires. Pass the same ID to your Meta and TikTok pixel and server tags.'; }
+			if ( bad.length ) { note += ' Skipped line ' + bad.join( ', ' ) + ': each line needs an ID or name and a price.'; }
+			note += ' Your developer should replace the example values with the real ones from the page or order.';
+			var h = '<div class="xm-calc__result"><p class="xm-calc__big-label">Your data layer code</p><pre class="xm-calc__code"><code>' + esc( out ) + '</code></pre>';
+			h += '<button type="button" class="xm-calc__copy" data-copy="' + esc( out ) + '">Copy code</button>';
+			h += '<dl class="xm-calc__rows" style="margin-top:18px">';
+			rows.forEach( function ( r ) { h += '<div><dt>' + esc( r[ 0 ] ) + '</dt><dd>' + esc( r[ 1 ] ) + '</dd></div>'; } );
+			return h + '</dl><p class="xm-calc__note">' + note + '</p></div>';
+		},
 		'utm-builder': function ( f ) {
 			var url = str( f, 'url' );
 			if ( ! url ) { return incomplete( 'Add the page URL and at least source, medium and campaign.' ); }
@@ -545,13 +608,16 @@
 			out.innerHTML = fn( form, c );
 		}
 		form.addEventListener( 'input', run );
+		form.addEventListener( 'change', run );
 		if ( cur ) { cur.addEventListener( 'change', run ); }
 		out.addEventListener( 'click', function ( e ) {
 			var b = e.target.closest( '.xm-calc__copy' );
 			if ( ! b ) { return; }
 			var text = b.getAttribute( 'data-copy' );
-			( navigator.clipboard ? navigator.clipboard.writeText( text ) : Promise.reject() ).then( function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select and copy the URL above'; } );
-			setTimeout( function () { b.textContent = 'Copy URL'; }, 2000 );
+			var label = b.getAttribute( 'data-label' ) || b.textContent;
+			b.setAttribute( 'data-label', label );
+			( navigator.clipboard ? navigator.clipboard.writeText( text ) : Promise.reject() ).then( function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select and copy the text above'; } );
+			setTimeout( function () { b.textContent = label; }, 2000 );
 		} );
 		run();
 	}

@@ -585,6 +585,18 @@ function xpertmark_calculator_tools() {
 				array( 'sell', __( 'Selling price per unit, excluding VAT (optional)', 'xpertmark' ), 'money', 25 ),
 			),
 		),
+		'datalayer'       => array(
+			'title'  => __( 'GA4 data layer generator', 'xpertmark' ),
+			'fields' => array(
+				array( 'event', __( 'Event', 'xpertmark' ), 'select', 'purchase:purchase|add_to_cart:add_to_cart|view_item:view_item|begin_checkout:begin_checkout|add_payment_info:add_payment_info|view_cart:view_cart|remove_from_cart:remove_from_cart|refund:refund' ),
+				array( 'items', __( 'Products, one per line: ID | name | price | quantity | category | brand', 'xpertmark' ), 'area', "SKU-PL-40 | Large ceramic planter | 39.99 | 2 | Planters | Your Brand\nSKU-KIT-02 | Plant care kit | 12.50 | 1 | Accessories | Your Brand" ),
+				array( 'txn', __( 'Order ID (purchase and refund)', 'xpertmark' ), 'text', 'T-10482' ),
+				array( 'coupon', __( 'Coupon code (optional)', 'xpertmark' ), 'text', '' ),
+				array( 'shipping', __( 'Shipping charged (purchase)', 'xpertmark' ), 'money', 4.99 ),
+				array( 'tax', __( 'Tax or VAT (purchase)', 'xpertmark' ), 'money', 6.40 ),
+				array( 'eid', __( 'Add an event ID for Meta and TikTok deduplication?', 'xpertmark' ), 'select', 'yes:Yes|no:No' ),
+			),
+		),
 		'utm-builder'     => array(
 			'title'  => __( 'UTM builder', 'xpertmark' ),
 			'fields' => array(
@@ -610,6 +622,20 @@ function xpertmark_render_calculator( $attributes ) {
 	foreach ( $cfg['fields'] as $f ) {
 		list( $key, $label, $type, $default ) = $f;
 		$id    = $uid . '-' . $key;
+		if ( 'select' === $type || 'area' === $type ) {
+			if ( 'select' === $type ) {
+				$opts = '';
+				foreach ( explode( '|', $default ) as $o ) {
+					list( $ov, $ol ) = array_pad( explode( ':', $o, 2 ), 2, $o );
+					$opts .= '<option value="' . esc_attr( $ov ) . '">' . esc_html( $ol ) . '</option>';
+				}
+				$control = '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $key ) . '">' . $opts . '</select>';
+			} else {
+				$control = '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $key ) . '" rows="4" spellcheck="false">' . esc_textarea( str_replace( '\\n', "\n", $default ) ) . '</textarea>';
+			}
+			$fields .= sprintf( '<div class="xm-calc__field xm-calc__field--%1$s%2$s"><label for="%3$s">%4$s</label><div class="xm-calc__input">%5$s</div></div>', esc_attr( $type ), 'area' === $type ? ' xm-calc__field--wide' : '', esc_attr( $id ), esc_html( $label ), $control );
+			continue;
+		}
 		$attrs = 'text' === $type ? 'type="text" inputmode="url" spellcheck="false"' : 'type="number" inputmode="decimal" min="0" step="any"';
 		$affix = '';
 		if ( 'money' === $type ) { $affix = '<span class="xm-calc__affix xm-calc__cur" aria-hidden="true">£</span>'; }
