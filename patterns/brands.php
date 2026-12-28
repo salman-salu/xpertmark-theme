@@ -21,9 +21,9 @@
 	<li class="xm-logo-wall__item is-tall"><img src="/wp-content/themes/xpertmark/assets/logos/muzz.png" alt="Muzz" width="229" height="160" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item is-tall"><img src="/wp-content/themes/xpertmark/assets/logos/circles-life.png" alt="Circles.Life" width="133" height="160" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/zindigi.png" alt="Zindigi" width="278" height="74" loading="lazy" decoding="async"></li>
-	<li class="xm-logo-wall__item is-text"><span>NAPA Auto Parts</span></li>
+	<li class="xm-logo-wall__item is-tall"><img src="/wp-content/themes/xpertmark/assets/logos/napa-auto-parts.png" alt="NAPA Auto Parts" width="160" height="160" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item is-tall"><img src="/wp-content/themes/xpertmark/assets/logos/junaid-jamshed.png" alt="J. (Junaid Jamshed)" width="91" height="160" loading="lazy" decoding="async"></li>
-	<li class="xm-logo-wall__item is-text"><span>Rapyd Cloud</span></li>
+	<li class="xm-logo-wall__item is-tall"><img src="/wp-content/themes/xpertmark/assets/logos/rapyd-cloud.png" alt="Rapyd Cloud" width="179" height="160" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/appetiser.png" alt="Appetiser" width="900" height="159" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item"><img src="/wp-content/themes/xpertmark/assets/logos/indoor-golf-outlet.png" alt="Indoor Golf Outlet" width="439" height="160" loading="lazy" decoding="async"></li>
 	<li class="xm-logo-wall__item is-wide"><img src="/wp-content/themes/xpertmark/assets/logos/premium-saunas.png" alt="Premium Saunas" width="599" height="78" loading="lazy" decoding="async"></li>
