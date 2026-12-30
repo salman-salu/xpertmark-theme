@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.89
+Version: 1.0.90
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -924,3 +924,17 @@ header.wp-block-template-part .xm-header { border-bottom: 1px solid transparent;
 /* ---------- Footer contact (1.0.84) ---------- */
 .xm-footer__contact { margin: 0; font-size: 14px; line-height: 1.6; color: var(--wp--preset--color--muted); }
 .xm-footer__contact a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Free audit booking calendar (1.0.90) ---------- */
+.xm-booking { scroll-margin-top: 88px; }
+.admin-bar .xm-booking { scroll-margin-top: 120px; }
+.xm-booking__head { margin-inline: auto; text-align: center; }
+.xm-wrap > .xm-booking__head + * { margin-block-start: 40px; }
+.xm-booking__frame { position: relative; width: 100%; min-height: 640px; }
+.xm-booking__frame.is-ready { min-height: 0; }
+.xm-booking__frame iframe { position: relative; z-index: 1; display: block; width: 100%; }
+.xm-booking__loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; font-size: 15px; color: var(--wp--preset--color--muted); }
+.xm-booking__frame.is-ready .xm-booking__loading { display: none; }
+.xm-booking__fallback { margin-block-start: 20px; text-align: center; font-size: 14px; color: var(--wp--preset--color--muted); }
+.xm-booking__fallback a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) { .xm-booking__frame { min-height: 760px; } }

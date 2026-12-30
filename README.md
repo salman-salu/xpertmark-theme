@@ -25,7 +25,7 @@ Edits made in WordPress are saved in WordPress's database and take priority over
 
 ## Booking link
 
-All "Book" buttons point to `https://cal.com/salmansaleem/30min`.
+All "Book" buttons point to `https://cal.com/salmansaleem/free-ad-audit` (Cal.com event "Free Ad Account Audit"). `inc/booking.php` also swaps any old `/30min` link still saved in page content, and on `/free-google-ads-audit/` it points every booking button at the inline calendar (`#audit`, pattern `xpertmark/booking`).
 
 ## Deploying
 

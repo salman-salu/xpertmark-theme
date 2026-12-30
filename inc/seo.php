@@ -147,7 +147,7 @@ function xpertmark_footer_nav() {
 			array( 'Results', '/#results' ),
 			array( 'How it works', '/#how-it-works' ),
 			array( 'Pricing', '/#pricing' ),
-			array( 'Book a free audit', 'https://cal.com/salmansaleem/30min' ),
+			array( 'Book a free audit', 'https://cal.com/salmansaleem/free-ad-audit' ),
 			array( 'Contact', '/contact/' ),
 			array( 'Privacy policy', '/privacy-policy/' ),
 		),

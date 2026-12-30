@@ -133,7 +133,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://cal.com/salmansaleem/30min">Book a free audit</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://cal.com/salmansaleem/free-ad-audit">Book a free audit</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>

@@ -37,7 +37,7 @@
 
 <!-- wp:buttons {"className":"xm-buttons"} -->
 <div class="wp-block-buttons xm-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://cal.com/salmansaleem/30min">Book your free ad audit →</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://cal.com/salmansaleem/free-ad-audit">Book your free ad audit →</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"xm-btn--outline"} -->
