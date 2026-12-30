@@ -24,6 +24,34 @@
 
 <!-- wp:group {"className":"xm-proof-grid","layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"340px"}} -->
 <div class="wp-block-group xm-proof-grid"><!-- wp:group {"className":"xm-proof"} -->
+<div class="wp-block-group xm-proof"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"xm-proof__shot xm-shot--hatton"} -->
+<figure class="wp-block-image size-full xm-proof__shot xm-shot--hatton"><img src="/wp-content/themes/xpertmark/assets/results/xpertmark-google-ads-result-hatton.webp" alt="Google Ads summary for Hatton Jewellers, 1 January to 30 December 2026: conversion value 645,906.15, up 379,499.33; cost 69,196.15 pounds, up 24,914.59; conversion value per cost 9.33, up 3.32"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"xm-proof__meta"} -->
+<p class="xm-proof__meta">Hatton Jewellers · Google Ads · 1 Jan to 30 Dec 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-proof__big"} -->
+<p class="xm-proof__big">£645.9K</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-proof__label"} -->
+<p class="xm-proof__label">revenue tracked by the five live campaigns, up £379.5K on the period before</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"xm-proof__chips"} -->
+<ul class="wp-block-list xm-proof__chips"><!-- wp:list-item -->
+<li><strong>9.33x</strong> ROAS, up from 6.01x</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>£69.2K</strong> ad spend</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"xm-proof"} -->
 <div class="wp-block-group xm-proof"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"xm-proof__shot xm-shot--golf"} -->
 <figure class="wp-block-image size-full xm-proof__shot xm-shot--golf"><img src="/wp-content/themes/xpertmark/assets/results/xpertmark-google-ads-result-golf.webp" alt="Google Ads summary for a golf brand in 2025: conversion value 18.6 million, cost 1.32 million dollars, conversion value per cost 14.08"/></figure>
 <!-- /wp:image -->
@@ -80,34 +108,6 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"xm-proof"} -->
-<div class="wp-block-group xm-proof"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"xm-proof__shot xm-shot--garage"} -->
-<figure class="wp-block-image size-full xm-proof__shot xm-shot--garage"><img src="/wp-content/themes/xpertmark/assets/results/xpertmark-google-ads-result-garage.webp" alt="Google Ads summary for a garage store in 2025: cost 999 thousand dollars, conversion value 7.89 million, 678 thousand clicks, conversion value per cost 7.89"/></figure>
-<!-- /wp:image -->
-
-<!-- wp:paragraph {"className":"xm-proof__meta"} -->
-<p class="xm-proof__meta">Garage store · Google Ads · 1 Jan to 31 Dec 2025</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"xm-proof__big"} -->
-<p class="xm-proof__big">$7.89M</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"xm-proof__label"} -->
-<p class="xm-proof__label">revenue tracked in Google Ads</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list {"className":"xm-proof__chips"} -->
-<ul class="wp-block-list xm-proof__chips"><!-- wp:list-item -->
-<li><strong>7.89x</strong> ROAS</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>$999K</strong> ad spend</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"xm-proof"} -->
 <div class="wp-block-group xm-proof"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"xm-proof__shot xm-shot--clinic"} -->
 <figure class="wp-block-image size-full xm-proof__shot xm-shot--clinic"><img src="/wp-content/themes/xpertmark/assets/results/xpertmark-google-ads-result-clinic.webp" alt="Google Ads summary for Vida Vital Medical: 35.3 thousand clicks, 1.51 thousand conversions, cost per conversion 147 dollars, down 88.25 dollars, cost 222 thousand dollars"/></figure>
 <!-- /wp:image -->
@@ -137,8 +137,32 @@
 <!-- /wp:group -->
 
 <!-- wp:details {"className":"xm-more"} -->
-<details class="wp-block-details xm-more"><summary>Show 7 more accounts</summary><!-- wp:group {"className":"xm-mini-grid","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"260px"}} -->
+<details class="wp-block-details xm-more"><summary>Show 8 more accounts</summary><!-- wp:group {"className":"xm-mini-grid","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"260px"}} -->
 <div class="wp-block-group xm-mini-grid"><!-- wp:group {"className":"xm-mini"} -->
+<div class="wp-block-group xm-mini"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"xm-mini__shot xm-shot--garage"} -->
+<figure class="wp-block-image size-full xm-mini__shot xm-shot--garage"><img src="/wp-content/themes/xpertmark/assets/results/xpertmark-google-ads-result-garage.webp" alt="Google Ads summary for a garage store in 2025: cost 999 thousand dollars, conversion value 7.89 million, 678 thousand clicks, conversion value per cost 7.89"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"xm-mini__meta"} -->
+<p class="xm-mini__meta">Garage store · 1 Jan to 31 Dec 2025</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"xm-mini__big"} -->
+<p class="xm-mini__big"><strong>$7.89M</strong> revenue tracked in Google Ads</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"xm-proof__chips"} -->
+<ul class="wp-block-list xm-proof__chips"><!-- wp:list-item -->
+<li><strong>7.89x</strong> ROAS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>$999K</strong> ad spend</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"xm-mini"} -->
 <div class="wp-block-group xm-mini"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"xm-mini__shot xm-shot--sauna"} -->
 <figure class="wp-block-image size-full xm-mini__shot xm-shot--sauna"><img src="/wp-content/themes/xpertmark/assets/results/xpertmark-google-ads-result-sauna.webp" alt="Google Ads summary for a home sauna retailer over 12 months: conversion value per cost 8.70, conversion value 4.96 million, 948.84 conversions, cost 570 thousand dollars"/></figure>
 <!-- /wp:image -->
@@ -314,7 +338,7 @@
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"xm-btn--outline"} -->
-<div class="wp-block-button xm-btn--outline"><a class="wp-block-button__link wp-element-button" href="/google-ads-results/">See all eleven results</a></div>
+<div class="wp-block-button xm-btn--outline"><a class="wp-block-button__link wp-element-button" href="/google-ads-results/">See all twelve results</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
