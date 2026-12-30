@@ -1,0 +1,45 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"xm-main xm-blog","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group xm-main xm-blog"><!-- wp:group {"className":"xm-bhead","layout":{"type":"constrained"}} -->
+<div class="wp-block-group xm-bhead"><!-- wp:group {"className":"xm-wrap"} -->
+<div class="wp-block-group xm-wrap"><!-- wp:paragraph {"className":"xm-eyebrow"} -->
+<p class="xm-eyebrow"><a href="/blog/">The XpertMark blog</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:query-title {"type":"archive","showPrefix":false,"className":"xm-bhead__title"} /-->
+
+<!-- wp:term-description {"className":"xm-lead"} /-->
+
+<!-- wp:xpertmark/blog-nav /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"xm-bbody","layout":{"type":"constrained"}} -->
+<div class="wp-block-group xm-bbody"><!-- wp:group {"className":"xm-wrap"} -->
+<div class="wp-block-group xm-wrap"><!-- wp:query {"queryId":2,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"className":"xm-ball"} -->
+<div class="wp-block-query xm-ball"><!-- wp:post-template {"className":"xm-pgrid xm-pgrid--3","layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:xpertmark/post-card /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"className":"xm-pager","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>No articles here yet.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"xpertmark/cta"} /-->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

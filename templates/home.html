@@ -1,37 +1,57 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"xm-page","layout":{"type":"constrained"}} -->
-<main class="wp-block-group xm-page"><!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading">Blog: performance marketing guides</h1>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"xm-muted"} -->
-<p class="xm-muted">Practical guides on Google Ads, Meta ads, app marketing, Amazon, SEO and measurement, from Salman Saleem, founder of XpertMark.</p>
+<!-- wp:group {"tagName":"main","className":"xm-main xm-blog","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group xm-main xm-blog"><!-- wp:group {"className":"xm-bhead","layout":{"type":"constrained"}} -->
+<div class="wp-block-group xm-bhead"><!-- wp:group {"className":"xm-wrap"} -->
+<div class="wp-block-group xm-wrap"><!-- wp:paragraph {"className":"xm-eyebrow"} -->
+<p class="xm-eyebrow">The XpertMark blog</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true}} -->
-<div class="wp-block-query"><!-- wp:post-template -->
-<!-- wp:post-featured-image {"isLink":true,"style":{"border":{"radius":"12px"}}} /-->
+<!-- wp:heading {"level":1,"className":"xm-bhead__title"} -->
+<h1 class="wp-block-heading xm-bhead__title">Performance marketing guides</h1>
+<!-- /wp:heading -->
 
-<!-- wp:post-title {"isLink":true} /-->
+<!-- wp:paragraph {"className":"xm-lead"} -->
+<p class="xm-lead">Practical guides on Google Ads, Meta ads, app marketing, Amazon, SEO and measurement, from Salman Saleem, founder of XpertMark.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:post-date /-->
+<!-- wp:xpertmark/blog-nav /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 
-<!-- wp:post-excerpt /-->
+<!-- wp:group {"className":"xm-bbody","layout":{"type":"constrained"}} -->
+<div class="wp-block-group xm-bbody"><!-- wp:group {"className":"xm-wrap"} -->
+<div class="wp-block-group xm-wrap"><!-- wp:xpertmark/blog-featured /-->
+
+<!-- wp:xpertmark/blog-sections /-->
+
+<!-- wp:heading {"className":"xm-ball__title"} -->
+<h2 class="wp-block-heading xm-ball__title">All articles</h2>
+<!-- /wp:heading -->
+
+<!-- wp:query {"queryId":2,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"className":"xm-ball"} -->
+<div class="wp-block-query xm-ball"><!-- wp:post-template {"className":"xm-pgrid xm-pgrid--3","layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:xpertmark/post-card /-->
 <!-- /wp:post-template -->
 
-<!-- wp:query-pagination -->
+<!-- wp:query-pagination {"className":"xm-pager","layout":{"type":"flex","justifyContent":"center"}} -->
 <!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
 
 <!-- wp:query-pagination-next /-->
 <!-- /wp:query-pagination -->
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph -->
-<p>Nothing here yet.</p>
+<p>No articles here yet.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
-<!-- /wp:query --></main>
+<!-- /wp:query --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></main>
 <!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"xpertmark/cta"} /-->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

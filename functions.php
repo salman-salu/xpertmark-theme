@@ -674,3 +674,4 @@ add_action( 'init', 'xpertmark_register_calculator' );
 require_once get_theme_file_path( 'inc/seo.php' );
 require_once get_theme_file_path( 'inc/booking.php' );
 require_once get_theme_file_path( 'inc/security.php' );
+require_once get_theme_file_path( 'inc/blog.php' );
