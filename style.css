@@ -7,7 +7,7 @@ Description: Custom block theme for XpertMark, a founder-led performance marketi
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.0.88
+Version: 1.0.89
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: xpertmark
@@ -175,7 +175,9 @@ main.xm-main > * { margin-block-start: 0; }
 .wp-block-columns.xm-case__cols { gap: 56px; }
 .xm-case__cols > .wp-block-column > * + * { margin-block-start: 24px; }
 .wp-block-group.xm-metrics { gap: 16px; }
-.xm-metric { border: 1px solid #3A3C35; border-radius: 16px; padding: 20px; }
+.xm-metric { border: 1px solid #3A3C35; border-radius: 16px; padding: 20px; background: var(--wp--preset--color--ink); }
+/* 1.0.89: metric cards carry their own dark background, so the lime number and light text stay readable on light sections too */
+.has-ink-background-color .xm-metric { background: transparent; }
 .xm-metric__num { margin: 0; font-family: var(--wp--preset--font-family--space-grotesk); font-size: 36px; font-weight: 700; color: var(--wp--preset--color--accent); line-height: 1.1; }
 .xm-metric .xm-metric__label { margin-block-start: 4px; font-size: 14px; color: var(--wp--preset--color--muted-dark); }
 .xm-case__link { font-weight: 600; }
