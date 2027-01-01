@@ -126,6 +126,7 @@ function xpertmark_footer_nav() {
 			array( 'SaaS marketing', '/saas-marketing-agency/' ),
 			array( 'WordPress website management', '/wordpress-website-management/' ),
 			array( 'Server-side tracking setup', '/server-side-tracking-setup/' ),
+			array( 'Cold email lead generation', '/cold-email-lead-generation-agency/' ),
 		),
 		'Resources' => array(
 			array( 'Blog', '/blog/' ),
@@ -425,7 +426,7 @@ function xpertmark_entity_schema( $data ) {
 	}
 	$data['xmWebPage'] = $page;
 
-	$services = array( 'free-google-ads-audit', 'google-ads-management-ecommerce', 'meta-ads-ecommerce', 'app-marketing-agency', 'mmp-setup-and-audit', 'b2b-google-linkedin-ads', 'performance-marketing-agency-london', 'performance-marketing-agency-usa', 'saas-marketing-agency', 'wordpress-website-management', 'ecommerce-marketing-agency', 'amazon-ppc-management', 'ecommerce-cro-audit', 'ecommerce-email-marketing', 'server-side-tracking-setup' );
+	$services = array( 'free-google-ads-audit', 'google-ads-management-ecommerce', 'meta-ads-ecommerce', 'app-marketing-agency', 'mmp-setup-and-audit', 'b2b-google-linkedin-ads', 'performance-marketing-agency-london', 'performance-marketing-agency-usa', 'saas-marketing-agency', 'wordpress-website-management', 'ecommerce-marketing-agency', 'amazon-ppc-management', 'ecommerce-cro-audit', 'ecommerce-email-marketing', 'server-side-tracking-setup', 'cold-email-lead-generation-agency' );
 	$parent   = $post->post_parent ? get_post( $post->post_parent ) : null;
 	$keyword  = (string) get_post_meta( $post->ID, 'rank_math_focus_keyword', true );
 
